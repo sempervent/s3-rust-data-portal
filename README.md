@@ -47,7 +47,7 @@ Published documentation is on the [docs site](https://sempervent.github.io/s3-ru
 
 ## Local Initialization
 
-The `blacklake init` command helps you initialize directories and files as BlackLake artifacts with comprehensive metadata templates.
+`blacklake init` takes a path. Confirm flags with `blacklake init --help`. Dry-run and write-mode currently behave differently; see Generated Files.
 
 ### Basic Usage
 
@@ -90,28 +90,25 @@ blacklake init ./dataset --overwrite
 
 ### Generated Files
 
-For directories, `blacklake init` creates:
+Dry-run `blacklake init ./dataset --dry-run` currently prints YAML sidecar names and does not write files. Observed dry-run names for a directory:
+
 - `.bl/_artifact.metadata.yaml` - Directory-level manifest
 - `.bl/*.metadata.yaml` - Per-file metadata sidecars
-- `.bl/policy.yaml` - Access control policy (strict defaults)
-- `.bl/authorization.yaml` - Usage authorization (restrictive defaults)
+- `.bl/policy.yaml` - Access control policy
+- `.bl/authorization.yaml` - Usage authorization
 - `.bl/README.md` - Documentation
 - `.bl/.gitignore` - Git ignore rules
 - `.bl/provenance.yaml` - Lineage information
 
-For single files:
+For single files, dry-run names:
 - `<file>.bl.metadata.yaml` - File metadata sidecar
 - `<file>.bl.authorization.yaml` - Authorization template (if `--with-authorization`)
 
+Write-mode `blacklake init <dir> --recursive` currently creates a different `.bl` layout, then fails. Observed leftover files after that failure: `config.toml`, `metadata.json`, `.gitignore`, `hooks/`, `objects/`, and `refs/`. The process then exits with permission denied. Write-mode init currently stops at that leftover layout.
+
 ### Security Defaults
 
-The init command creates strict security defaults:
-- **No readers or writers** by default
-- **Immutable** content with object locking
-- **No permitted uses** in authorization
-- **All actions prohibited** in policy bindings
-
-Modify the generated files to grant appropriate access for your use case.
+Dry-run output describes restrictive policy and authorization templates. Write-mode init currently fails with permission denied before those YAML sidecars are written.
 
 ### 1. Clone and Setup
 
@@ -394,6 +391,8 @@ curl -X POST http://localhost:8080/v1/repos \
 
 ### Initialize Upload
 
+HTTP route shape: `POST /v1/repos/<REPO>/upload-init`. Committed `blacklake-api` currently does not compile.
+
 ```bash
 curl -X POST http://localhost:8080/v1/repos/my-models/upload-init \
   -H "Content-Type: application/json" \
@@ -467,38 +466,17 @@ blacklake repo list
 
 ### Upload and Commit
 
+Upload a local file with `put`. Live `commit` usage is `blacklake commit [OPTIONS] --message <MESSAGE>`. These examples need a working local API and JWT.
+
 ```bash
-# Initialize upload
-blacklake upload-init \
-  --repo my-dataset \
-  --path data/train.json \
-  --file ./train.json \
-  --type application/json
+# Upload and commit a local file
+blacklake put my-dataset main ./train.json --path data/train.json
 
-# Upload file using the presigned URL
-curl -X PUT -T train.json "https://presigned-url-here"
-
-# Create commit
-echo '[
-  {
-    "op": "add",
-    "path": "data/train.json",
-    "sha256": "b94d27b9934d3e08a52e52d7da7dabfac484efe37a5380ee9088f7ace2efcde9",
-    "meta": {
-      "name": "Training Data",
-      "description": "Training dataset",
-      "version": "1.0.0",
-      "tags": ["dataset", "training"]
-    }
-  }
-]' > changes.json
-
-blacklake commit \
-  --repo my-dataset \
-  --ref main \
-  --message "Add training data" \
-  --changes changes.json
+# Commit staged changes
+blacklake commit --message "Add training data"
 ```
+
+Confirm flags with `blacklake put --help` and `blacklake commit --help`.
 
 ## Development
 
@@ -732,15 +710,16 @@ curl "http://localhost:8080/v1/repos/mylab/rdf/main/datasets/demo.csv?format=jso
 
 ### CLI Usage
 
-#### Commit with RDF Emission
+#### Put with RDF Emission
+
+Live `put` accepts `--emit-rdf`. Live `commit` usage is `blacklake commit --message <MESSAGE>`.
 
 ```bash
-blacklake commit \
-  --repo mylab \
-  --ref main \
-  --message "Add dataset with RDF" \
-  --put "datasets/demo.csv:sha256-hash:meta.json" \
-  --emit-rdf
+blacklake put mylab main ./demo.csv --path datasets/demo.csv --emit-rdf
+```
+
+```bash
+blacklake commit --message "Add dataset with RDF"
 ```
 
 #### Get RDF
