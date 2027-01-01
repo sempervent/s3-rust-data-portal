@@ -4,11 +4,15 @@
 
 This is **not** the Python [Blacklake](https://sempervent.github.io/blacklake/) dataset tool. Same problem domain (versioned artifacts), different codebase and CLI.
 
-| | Python Blacklake | This Rust portal |
-| --- | --- | --- |
-| Repo | `sempervent/blacklake` | `sempervent/s3-rust-data-portal` |
-| Stack | Python, JSON-LD, Solr | Rust Axum, JSONB, optional Solr |
-| Docs | [sempervent.github.io/blacklake/](https://sempervent.github.io/blacklake/) | This site |
+Python Blacklake
+:   Repo: `sempervent/blacklake`
+:   Stack: Python, JSON-LD, Solr
+:   Docs: [sempervent.github.io/blacklake/](https://sempervent.github.io/blacklake/)
+
+This Rust portal
+:   Repo: `sempervent/s3-rust-data-portal`
+:   Stack: Rust Axum, JSONB, optional Solr
+:   Docs: This site
 
 ## Upload a dataset (first task)
 
