@@ -49,7 +49,7 @@ jobs:
 
       - name: Build documentation
         run: |
-          mkdocs build
+          mkdocs build --strict
 
       - name: Setup Pages
         if: github.ref == 'refs/heads/main' && github.event_name == 'push'
