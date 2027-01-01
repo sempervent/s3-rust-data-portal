@@ -166,9 +166,7 @@ nav:
 extra:
   social:
     - icon: fontawesome/brands/github
-      link: https://github.com/blacklake/blacklake
-    - icon: fontawesome/brands/docker
-      link: https://hub.docker.com/r/blacklake/blacklake
+      link: https://github.com/sempervent/s3-rust-data-portal
   version:
     provider: mike
 

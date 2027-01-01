@@ -354,6 +354,6 @@ MIT License - see [LICENSE](https://github.com/sempervent/s3-rust-data-portal/bl
 
 - **Documentation**: [Home](index.md)
 - **Issues**: https://github.com/sempervent/s3-rust-data-portal/issues
-- **Discussions**: https://github.com/sempervent/s3-rust-data-portal/discussions
+- **Discussions**: not enabled on this repository. Use Issues: https://github.com/sempervent/s3-rust-data-portal/issues
 
 

@@ -489,7 +489,7 @@ docker exec blacklake-api top
 
 ## References
 
-- [Docker Buildx Documentation](https://docs.docker.com/buildx/)
-- [Multi-Architecture Builds](https://docs.docker.com/buildx/multi-platform/)
+- [Docker Buildx Documentation](https://docs.docker.com/reference/cli/docker/buildx/)
+- [Multi-Architecture Builds](https://docs.docker.com/build/building/multi-platform/)
 - [OCI Image Specification](https://github.com/opencontainers/image-spec)
 - [BlackLake Deployment Guide](DEPLOYMENT.md)

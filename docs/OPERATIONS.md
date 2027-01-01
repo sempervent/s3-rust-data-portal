@@ -39,4 +39,4 @@ docker-compose exec -T db psql -U blacklake blacklake < backup.sql
 
 - **Documentation**: [Documentation Home](index.md)
 - **Issues**: [GitHub Issues](https://github.com/sempervent/s3-rust-data-portal/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/sempervent/s3-rust-data-portal/discussions)
+- **Discussions**: GitHub Discussions are not enabled on this repository. Use [GitHub Issues](https://github.com/sempervent/s3-rust-data-portal/issues) instead.
