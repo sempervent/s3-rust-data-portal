@@ -1,334 +1,117 @@
-# Getting Started with BlackLake
+# Getting started
 
-Welcome to BlackLake, a modern data platform designed for machine learning and data science workflows. This guide will help you get up and running quickly.
+This repository is the Rust Blacklake data portal (`sempervent/s3-rust-data-portal`). It is a different codebase from [Python Blacklake](https://sempervent.github.io/blacklake/).
 
-## What is BlackLake?
+GitHub Pages hosts documentation only. Committed `blacklake-api` currently does not compile. Upload and retrieve need a local API, object storage, and a JWT.
 
-BlackLake is a comprehensive data platform that provides:
+Start with the [Upload workflow](upload.md) if you already have a checkout and want the CLI shape first.
 
-- **Version Control for Data**: Git-like versioning for datasets and models
-- **Metadata Management**: Rich metadata extraction and indexing
-- **Search & Discovery**: Powerful search capabilities with faceted filtering
-- **Compliance & Governance**: Built-in data governance and compliance features
-- **Multi-tenant Architecture**: Secure, isolated workspaces for teams
-- **API-First Design**: RESTful APIs and SDKs for integration
+## Prerequisites
 
-## Quick Start
-
-### Prerequisites
-
-- Docker and Docker Compose
 - Git
-- Node.js 18+ (for UI development)
-- Rust 1.70+ (for API development)
+- Docker and Docker Compose
+- Rust, to build `blacklake` from `crates/cli`
 
-### Installation
+## Clone
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/your-org/blacklake.git
-   cd blacklake
-   ```
+```bash
+git clone https://github.com/sempervent/s3-rust-data-portal.git
+cd s3-rust-data-portal
+```
 
-2. **Start the development environment**
-   ```bash
-   docker-compose up -d
-   ```
+## Build the CLI
 
-3. **Verify installation**
-   ```bash
-   curl http://localhost:8080/health
-   ```
+```bash
+cargo build -p blacklake-cli
+./target/debug/blacklake --help
+./target/debug/blacklake put --help
+./target/debug/blacklake get --help
+./target/debug/blacklake init --help
+```
 
-4. **Access the web UI**
-   Open http://localhost:3000 in your browser
+The binary name is `blacklake`. Help text is the source of truth when a page and `--help` disagree.
 
-### First Steps
+## Local stack
 
-1. **Create your first repository**
-   ```bash
-   # Using the CLI
-   blacklake repo create my-first-repo
-   
-   # Or via the web UI
-   # Navigate to the "Repositories" section and click "New Repository"
-   ```
+Committed `blacklake-api` currently does not compile. Compose `api` in `docker-compose.simple.yml` builds `Dockerfile.api`, which runs `cargo build --release --bin api`. That image build currently fails, so `docker compose -f docker-compose.simple.yml up -d api` currently fails. The commands below are intended local-stack steps. They are not evidence that the committed API currently starts.
 
-2. **Upload your first dataset**
-   ```bash
-   # Using the CLI
-   blacklake upload my-first-repo ./data/my-dataset.csv
-   
-   # Or via the web UI
-   # Navigate to your repository and click "Upload Files"
-   ```
+The simple Compose file is intended to start Postgres, MinIO, Redis, Keycloak, Solr, and the API:
 
-3. **Search for your data**
-   ```bash
-   # Using the CLI
-   blacklake search "machine learning"
-   
-   # Or via the web UI
-   # Use the search bar at the top of the interface
-   ```
+```bash
+# Intended: start dependencies. These services do not build `blacklake-api`.
+docker compose -f docker-compose.simple.yml up -d db minio redis keycloak solr
+docker compose -f docker-compose.simple.yml run --rm migrations
 
-## Core Concepts
+# Intended: start the API. Currently fails because committed `blacklake-api` does not compile.
+docker compose -f docker-compose.simple.yml up -d api
+```
 
-### Repositories
+The API is intended to listen on port 8080 by default. Liveness is `GET /live`. Readiness is `GET /ready`. This process does not register `GET /health`.
 
-Repositories are the primary organizational unit in BlackLake. They contain:
+`/live` is an intended check only when a working isolated stack is running. These curls are not current verification that the committed API is up:
 
-- **Files**: Your datasets, models, and other artifacts
-- **Metadata**: Automatically extracted information about your files
-- **History**: Complete version history of all changes
-- **Permissions**: Access control for team members
+```bash
+# Intended liveness and readiness checks, only when a working isolated stack is running.
+curl -sf http://localhost:8080/live
+curl -sf http://localhost:8080/ready
+```
 
-### Entries
+The Compose `api` healthcheck still calls `/health`. If a working isolated stack is running and that check stays unhealthy while `/live` succeeds, use the process logs and `/live` rather than the Compose health field.
 
-Entries represent individual files within a repository. Each entry includes:
+A full stack also needs migrations that match the running schema. See [Local testing](local_testing.md).
 
-- **Content**: The actual file data
-- **Metadata**: Automatically extracted information
-- **Lineage**: Relationships to other entries
-- **Versions**: Complete change history
+## First repository and artifact
 
-### Metadata
+These steps need a working isolated stack and a JWT the API accepts. Committed `blacklake-api` currently does not compile, so they are not current proof that upload currently succeeds on this checkout.
 
-BlackLake automatically extracts rich metadata from your files:
+Create a repository, then upload one file. Replace `TOKEN` with a JWT the API accepts.
 
-- **Technical Metadata**: File size, type, checksums
-- **Content Metadata**: Schema, statistics, previews
-- **ML Metadata**: Model architecture, training parameters
-- **Custom Metadata**: User-defined tags and properties
+```bash
+./target/debug/blacklake --token "$TOKEN" repo create my-first-repo
+
+echo 'hello, artifact' > /tmp/sample.bin
+./target/debug/blacklake --token "$TOKEN" put my-first-repo main /tmp/sample.bin \
+  --path artifacts/sample.bin \
+  --non-interactive
+
+./target/debug/blacklake --token "$TOKEN" get my-first-repo main artifacts/sample.bin \
+  --out /tmp/sample.out
+
+shasum -a 256 /tmp/sample.bin /tmp/sample.out
+```
+
+Search that repository:
+
+```bash
+./target/debug/blacklake --token "$TOKEN" search my-first-repo --q sample --limit 10
+```
+
+Initialize local artifact metadata (path argument, not `--name`):
+
+```bash
+./target/debug/blacklake init ./my-artifact-dir --recursive --dry-run
+```
 
 ## Authentication
 
-BlackLake supports multiple authentication methods:
+Pass a JWT with `--token`. There is no `blacklake auth login` command.
 
-### OIDC/JWT (Recommended)
-```bash
-# Set your JWT token
-export BLACKLAKE_TOKEN="your-jwt-token"
+OIDC/Keycloak settings live in the Compose environment (`OIDC_ISSUER`, `OIDC_AUDIENCE`). Do not put production tokens or tenant data in documentation examples.
 
-# Or use the CLI login command
-blacklake auth login
-```
+## Commands that are not in this CLI
 
-### API Keys
-```bash
-# Generate an API key via the web UI
-# Settings > API Keys > Generate New Key
+These names appear in older drafts and do not match the current binary:
 
-# Use the API key
-export BLACKLAKE_API_KEY="your-api-key"
-```
+- `blacklake upload` / `blacklake download`
+- `blacklake-cli init --name`
+- `blacklake search "query"` without a repository argument
+- `blacklake repo create NAME --description`
 
-## CLI Usage
+Use [CLI reference](cli.md) and `blacklake --help`.
 
-The BlackLake CLI provides powerful command-line access to all features:
+## Next
 
-### Repository Management
-```bash
-# List repositories
-blacklake repo list
-
-# Create a new repository
-blacklake repo create my-repo --description "My data repository"
-
-# Get repository information
-blacklake repo info my-repo
-```
-
-### File Operations
-```bash
-# Upload files
-blacklake upload my-repo ./data/file.csv
-
-# Download files
-blacklake download my-repo file.csv
-
-# List files in a repository
-blacklake ls my-repo
-```
-
-### Search
-```bash
-# Search across all repositories
-blacklake search "machine learning"
-
-# Search within a specific repository
-blacklake search "model" --repo my-repo
-
-# Advanced search with filters
-blacklake search "data" --type csv --size ">1MB"
-```
-
-### Version Control
-```bash
-# Commit changes
-blacklake commit my-repo -m "Add new dataset"
-
-# View history
-blacklake log my-repo
-
-# Create branches
-blacklake branch my-repo create feature-branch
-```
-
-## Web UI
-
-The BlackLake web interface provides a modern, intuitive experience:
-
-### Dashboard
-- Overview of your repositories
-- Recent activity and changes
-- Quick access to common tasks
-
-### Repository View
-- File browser with preview capabilities
-- Metadata display and editing
-- Version history and branching
-
-### Search Interface
-- Powerful search with faceted filtering
-- Real-time suggestions and autocomplete
-- Saved searches and bookmarks
-
-### Admin Panel
-- User and permission management
-- System configuration
-- Monitoring and analytics
-
-## API Integration
-
-BlackLake provides comprehensive REST APIs for integration:
-
-### Authentication
-```bash
-# Include your token in requests
-curl -H "Authorization: Bearer $BLACKLAKE_TOKEN" \
-     http://localhost:8080/api/v1/repos
-```
-
-### Basic Operations
-```python
-import requests
-
-# List repositories
-response = requests.get(
-    "http://localhost:8080/api/v1/repos",
-    headers={"Authorization": f"Bearer {token}"}
-)
-repos = response.json()
-
-# Upload a file
-with open("data.csv", "rb") as f:
-    response = requests.post(
-        f"http://localhost:8080/api/v1/repos/{repo_id}/files/data.csv",
-        headers={"Authorization": f"Bearer {token}"},
-        data=f
-    )
-```
-
-### Python SDK
-```python
-from blacklake import BlackLakeClient
-
-client = BlackLakeClient(token="your-token")
-
-# Create a repository
-repo = client.repos.create("my-repo", description="My repository")
-
-# Upload a file
-client.files.upload(repo.id, "data.csv", "path/to/data.csv")
-
-# Search for files
-results = client.search("machine learning")
-```
-
-## Configuration
-
-### Environment Variables
-
-| Variable | Description | Default |
-|----------|-------------|---------|
-| `BLACKLAKE_API_URL` | API server URL | `http://localhost:8080` |
-| `BLACKLAKE_TOKEN` | Authentication token | - |
-| `BLACKLAKE_API_KEY` | API key for authentication | - |
-| `BLACKLAKE_DEBUG` | Enable debug logging | `false` |
-
-### Configuration File
-
-Create a `~/.blacklake/config.toml` file:
-
-```toml
-[api]
-url = "http://localhost:8080"
-timeout = 30
-
-[auth]
-token = "your-jwt-token"
-# or
-api_key = "your-api-key"
-
-[logging]
-level = "info"
-format = "json"
-```
-
-## Next Steps
-
-Now that you have BlackLake running, explore these advanced features:
-
-1. **Team Collaboration**: Set up user permissions and team workspaces
-2. **Advanced Search**: Learn about faceted search and saved queries
-3. **Metadata Management**: Customize metadata extraction and schemas
-4. **Compliance**: Configure retention policies and audit logging
-5. **Integration**: Connect with your existing ML pipelines
-
-## Getting Help
-
-- **Documentation**: Browse the complete documentation
-- **Community**: Join our community forum
-- **Support**: Contact support for enterprise features
-- **GitHub**: Report issues and contribute
-
-## Examples
-
-### Data Science Workflow
-```bash
-# 1. Create a repository for your project
-blacklake repo create ml-project
-
-# 2. Upload your training data
-blacklake upload ml-project ./data/train.csv
-blacklake upload ml-project ./data/test.csv
-
-# 3. Upload your trained model
-blacklake upload ml-project ./models/model.pkl
-
-# 4. Commit your work
-blacklake commit ml-project -m "Initial dataset and model"
-
-# 5. Search for your work later
-blacklake search "model" --repo ml-project
-```
-
-### Team Collaboration
-```bash
-# 1. Create a team repository
-blacklake repo create team-data --public
-
-# 2. Add team members (via web UI)
-# Navigate to repository settings and add users
-
-# 3. Set up branch protection
-blacklake branch team-data protect main
-
-# 4. Work on feature branches
-blacklake branch team-data create feature/new-dataset
-blacklake upload team-data ./new-data.csv
-blacklake commit team-data -m "Add new dataset"
-```
-
-This completes your introduction to BlackLake. You're now ready to start using the platform for your data science and machine learning workflows!
+- [Upload workflow](upload.md)
+- [CLI reference](cli.md)
+- [Local testing](local_testing.md)
+- [Architecture](architecture.md)

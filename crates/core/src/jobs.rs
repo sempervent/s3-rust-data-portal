@@ -1412,7 +1412,8 @@ impl JobManager {
         
         // Increment retry count
         let new_retry_count = current_retries + 1;
-        conn.set(&retry_count_key, new_retry_count).await
+        conn.set::<_, _, ()>(&retry_count_key, new_retry_count)
+            .await
             .map_err(|e| JobError::Storage(format!("Failed to update retry count: {}", e)))?;
         
         // Calculate exponential backoff delay
@@ -1421,12 +1422,14 @@ impl JobManager {
         
         // Schedule job for retry
         let retry_schedule_key = format!("job:retry_schedule:{}", job_id);
-        conn.zadd(&retry_schedule_key, job_id, retry_at.timestamp()).await
+        conn.zadd::<_, _, _, ()>(&retry_schedule_key, job_id, retry_at.timestamp())
+            .await
             .map_err(|e| JobError::Storage(format!("Failed to schedule retry: {}", e)))?;
         
         // Update job status to pending
         let status_key = format!("job:status:{}", job_id);
-        conn.set(&status_key, "pending").await
+        conn.set::<_, _, ()>(&status_key, "pending")
+            .await
             .map_err(|e| JobError::Storage(format!("Failed to update job status: {}", e)))?;
         
         info!("Job {} scheduled for retry {} in {} seconds", job_id, new_retry_count, delay_seconds);

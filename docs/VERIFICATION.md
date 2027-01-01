@@ -1,6 +1,6 @@
 # BlackLake Verification Guide
 
-This document provides comprehensive verification procedures for all BlackLake systems and components.
+This document records intended verification procedures. Committed `blacklake-api` currently does not compile. The `curl` checks below are intended only when a working isolated stack is running. They are not current verification of a working committed stack. See [Project status](PROJECT_STATUS.md).
 
 ## System Verification Checklist
 
@@ -71,21 +71,23 @@ This document provides comprehensive verification procedures for all BlackLake s
 
 ### **1. System Health Checks**
 
+These checks require a working isolated stack. Committed `blacklake-api` currently does not compile.
+
 ```bash
-# Check all services
-curl http://localhost:8080/health
+# Intended liveness check, only when a working isolated stack is running
+curl http://localhost:8080/live
 
 # Check database
-curl http://localhost:8080/health/db
+curl http://localhost:8080/ready
 
 # Check storage
-curl http://localhost:8080/health/storage
+curl http://localhost:8080/ready
 
 # Check search
-curl http://localhost:8080/health/search
+curl http://localhost:8080/ready
 
 # Check cache
-curl http://localhost:8080/health/cache
+curl http://localhost:8080/ready
 ```
 
 ### **2. Authentication Verification**
@@ -97,7 +99,7 @@ TOKEN=$(curl -s -X POST http://localhost:8081/realms/blacklake/protocol/openid-c
   -d "username=admin&password=admin&grant_type=password&client_id=blacklake" | jq -r .access_token)
 
 # Test authenticated request
-curl -H "Authorization: Bearer $TOKEN" http://localhost:8080/api/v1/repos
+curl -H "Authorization: Bearer $TOKEN" http://localhost:8080/v1/repos
 ```
 
 ## Additional Resources
@@ -111,5 +113,5 @@ curl -H "Authorization: Bearer $TOKEN" http://localhost:8080/api/v1/repos
 ## Support
 
 - **Documentation**: [Documentation Home](index.md)
-- **Issues**: [GitHub Issues](https://github.com/your-org/blacklake/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/your-org/blacklake/discussions)
+- **Issues**: [GitHub Issues](https://github.com/sempervent/s3-rust-data-portal/issues)
+- **Discussions**: GitHub Discussions are not enabled on this repository. Use [GitHub Issues](https://github.com/sempervent/s3-rust-data-portal/issues) instead.

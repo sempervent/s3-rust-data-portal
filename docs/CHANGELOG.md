@@ -1,6 +1,8 @@
-# BlackLake Changelog
+# Changelog (historical)
 
-This document tracks all completed features and implementations in the BlackLake data platform.
+This page is a historical week-by-week implementation log. It is not current project status.
+
+See [Project status](PROJECT_STATUS.md) for current documentation boundaries. The same historical notes also appear on [Implementation summary](IMPLEMENTATION_SUMMARY.md).
 
 ## Week 1 - Critical Infrastructure ✅
 
@@ -51,7 +53,7 @@ This document tracks all completed features and implementations in the BlackLake
 - ✅ **Policy Enforcement**: Added policy validation
 
 ### Storage Operations
-- ✅ **S3 Configuration**: Implemented production-ready S3 setup
+- ✅ **S3 Configuration**: Implemented S3 setup notes
 - ✅ **Retry Logic**: Added exponential backoff retry
 - ✅ **Lifecycle Policies**: Implemented cost optimization
 - ✅ **Versioning**: Added S3 versioning support
@@ -227,6 +229,6 @@ This document tracks all completed features and implementations in the BlackLake
 
 ---
 
-**Last Updated**: 2024-01-15
-**Total Features Implemented**: 150+ features across all categories
-**Status**: Production Ready ✅
+**Last recorded update on the previous draft**: 2024-01-15
+**Total features listed in this historical log**: 150+
+**Current status**: see [Project status](PROJECT_STATUS.md). GitHub Pages is docs only. Committed `blacklake-api` currently does not compile.

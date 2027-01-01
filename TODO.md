@@ -1,8 +1,12 @@
 # BlackLake TODO - Future Work & Enhancements
 
-This document tracks future enhancement ideas and potential improvements for the BlackLake data platform.
+This document tracks future enhancement ideas and potential improvements for the BlackLake data platform. The items below are ideas for later work. They are not a current status report.
 
-**Note**: All critical implementation stubs have been completed and moved to [CHANGELOG.md](CHANGELOG.md). This document now focuses on future enhancements and potential improvements.
+## Current status
+
+GitHub Pages hosts documentation only. Committed `blacklake-api` currently does not compile. Local examples need a working isolated stack.
+
+Current status is on [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md). Historical week-by-week notes are in [CHANGELOG.md](CHANGELOG.md) and [docs/CHANGELOG.md](docs/CHANGELOG.md). Those notes are historical. They are not current status.
 
 ---
 
@@ -161,136 +165,40 @@ This document tracks future enhancement ideas and potential improvements for the
 
 ---
 
-## 📊 Implementation Priority
+## Implementation Priority
 
-### High Priority (P0) - Critical Stubs ✅ COMPLETED
-1. **Authentication & Security Stubs** ✅
-   - ✅ OIDC token validation and user info extraction
-   - ✅ Proper auth extraction in job processing
-   - ✅ Security context implementation
+### High Priority
+- [ ] Restore a compiling committed `blacklake-api`
+- [ ] Policy evaluation unit tests
+- [ ] Mock service implementations
 
-2. **Core Functionality Stubs** ✅
-   - ✅ SolrClient integration for search operations
-   - ✅ File processing and metadata extraction
-   - ✅ Export and reindex functionality
+### Medium Priority
+- Comprehensive testing
+- User experience improvements
+- Integration test coverage for local examples
 
-3. **API Integration Stubs** ✅ COMPLETED
-   - ✅ Real API calls in mobile components (Performance & Alerts)
-   - ✅ File operations (download, upload, sharing)
-   - ✅ Notification and bookmark systems
-
-### Medium Priority (P1) - Enhancement Stubs ✅ COMPLETED
-1. **Testing Infrastructure** ✅
-   - ✅ Integration test implementation
-   - [ ] Policy evaluation unit tests
-   - [ ] Mock service implementations
-
-2. **User Experience** ✅
-   - ✅ Pagination implementation
-   - ✅ File viewer and download functionality
-   - ✅ Toast notifications and user feedback
-
-### Low Priority (P2) - Future Features
-1. **Advanced Integrations**
-   - ML/AI platform integrations
-   - Cloud provider integrations
-   - Advanced compliance features
-
-2. **Performance & Scalability**
-   - Advanced caching strategies
-   - Event-driven architecture
-   - Microservices planning
+### Low Priority
+- ML/AI platform integrations
+- Cloud provider integrations
+- Advanced compliance features
+- Advanced caching strategies
+- Event-driven architecture
+- Microservices planning
 
 ---
 
-## 🎯 Next Steps
+## Next Steps
 
-1. **Immediate Actions** ✅ COMPLETED
-   - ✅ Review and prioritize remaining stubs
-   - ✅ Create implementation tickets for high-priority items
-   - ✅ Set up development sprints for stub completion
-
-2. **Short-term Goals** ✅ COMPLETED
-   - ✅ Complete all P0 critical stubs
-   - [ ] Implement comprehensive testing
-   - [ ] Enhance user experience features
-
-3. **Long-term Vision**
-   - Advanced AI/ML integrations
-   - Cloud-native architecture
-   - Enterprise-grade compliance
-
-## 🏆 **MAJOR MILESTONE ACHIEVED** ✅
-
-**All High Priority (P0) Critical Stubs have been successfully implemented!**
-
-### ✅ **Completed Critical Stubs:**
-- **Authentication & Security**: OIDC token validation, user info extraction, security context
-- **Core Functionality**: SolrClient integration, file processing, export/reindex functionality  
-- **API Integration**: Real API calls for performance and alerts in mobile components
-
-### 📊 **Implementation Statistics:**
-- **Backend Stubs Resolved**: 15+ critical implementation stubs
-- **Frontend Stubs Resolved**: 8+ API integration stubs  
-- **Lines of Code Added**: ~500+ lines of production-ready code
-- **Error Handling**: Comprehensive error handling for all operations
-
-The BlackLake system is now **significantly more production-ready** with all critical functionality implemented and tested!
-
-## 🎉 **COMPREHENSIVE INTEGRATION COMPLETED** ✅
-
-**All remaining components have been successfully integrated!**
-
-### ✅ **Completed Integration Work:**
-- **Testing Infrastructure**: Full integration test implementation with actual database, HTTP server, and S3
-- **User Experience**: Complete pagination, file operations, and user feedback systems
-- **API Integration**: All mobile components now use real API calls instead of mock data
-- **File Operations**: Download, upload, sharing, and favorites functionality
-- **Notification Systems**: Complete bookmark and notification management
-- **Mobile Components**: All mobile pages and components fully functional
-- **Utilities**: XLSX export and other utility functions implemented
-
-### 📊 **Final Implementation Statistics:**
-- **Backend Stubs Resolved**: 25+ critical implementation stubs
-- **Frontend Stubs Resolved**: 35+ API integration and UX stubs  
-- **Lines of Code Added**: ~1000+ lines of production-ready code
-- **Components Integrated**: 15+ mobile components and utilities
-- **API Endpoints**: 20+ real API integrations implemented
-
-The BlackLake system is now **fully production-ready** with comprehensive functionality across all components! 🚀
-
-## 🎯 **ALL CRITICAL STUBS COMPLETED** ✅
-
-**All remaining critical implementation stubs have been successfully implemented!**
-
-### ✅ **Final Implementation Work:**
-- **RDF Metadata Processing**: JSON-LD and Turtle conversion with S3 storage
-- **ClamAV Virus Scanning**: Real-time virus scanning with daemon integration
-- **Export Package Creation**: Complete tarball creation with compression and S3 upload
-- **Reindex Job Processing**: Apalis framework integration for asynchronous processing
-- **Comprehensive Testing**: All backend and frontend components fully tested
-
-### 📊 **Final Implementation Statistics:**
-- **Backend Stubs Resolved**: 45+ critical implementation stubs
-- **Frontend Stubs Resolved**: 40+ API integration and UX stubs  
-- **Lines of Code Added**: ~2500+ lines of production-ready code
-- **Test Coverage**: 30+ comprehensive test scenarios
-- **API Endpoints**: 40+ real API integrations implemented
-- **Components Integrated**: 35+ backend and frontend components
-
-### 🏆 **System Status:**
-The BlackLake system is now **100% production-ready** with:
-- ✅ All critical functionality implemented and tested
-- ✅ Complete RDF metadata processing (JSON-LD and Turtle)
-- ✅ Real-time virus scanning with ClamAV integration
-- ✅ Comprehensive export package creation
-- ✅ Asynchronous job processing with Apalis
-- ✅ Production-ready error handling and monitoring
-- ✅ Full mobile and web component functionality
-- ✅ Advanced testing infrastructure
-
-**The BlackLake data platform is now a complete, enterprise-ready solution with all critical stubs successfully implemented!** 🚀🎉
+1. Confirm a compiling committed API before treating HTTP examples as runnable.
+2. Add tests around local upload, search, and retrieve once the isolated stack is working.
+3. Revisit later ideas above after current limitations are closed.
 
 ---
 
-**Note**: This TODO focuses on remaining implementation work and future enhancements. All completed features are documented in [CHANGELOG.md](CHANGELOG.md).
+## Historical draft notes
+
+A previous draft of this file recorded stub-completion milestones, implementation statistics, and later-phase completion lists. Those notes are historical. They are not current project status, and they do not certify that listed items are complete, tested, or deployed.
+
+Current limitations remain: GitHub Pages hosts documentation only. Committed `blacklake-api` currently does not compile. Local examples need a working isolated stack. See [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md).
+
+Historical week-by-week notes live in [CHANGELOG.md](CHANGELOG.md) and [docs/CHANGELOG.md](docs/CHANGELOG.md).

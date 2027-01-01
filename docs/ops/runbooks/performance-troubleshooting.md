@@ -1,7 +1,7 @@
 # Performance Troubleshooting Runbook
 
 ## Overview
-This runbook provides procedures for diagnosing and resolving performance issues.
+This runbook records intended performance procedures. API metrics assume a working isolated stack. Committed `blacklake-api` currently does not compile.
 
 ## Performance Monitoring
 

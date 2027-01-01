@@ -1,11 +1,12 @@
-site_name: BlackLake Documentation
-site_description: BlackLake Data Artifact Management Platform Documentation
-site_author: BlackLake Team
-site_url: https://naerm.github.io/s3-rust-data-portal
+site_name: Blacklake (Rust data portal)
+site_description: >-
+  Content-addressed artifact upload, metadata, and search — Rust/Axum portal
+  (sempervent fork of s3-rust-data-portal; distinct from Python Blacklake).
+site_author: Joshua N. Grant
+site_url: https://sempervent.github.io/s3-rust-data-portal/
 
-# Repository
-repo_name: NAERM/s3-rust-data-portal
-repo_url: https://github.com/NAERM/s3-rust-data-portal
+repo_name: sempervent/s3-rust-data-portal
+repo_url: https://github.com/sempervent/s3-rust-data-portal
 edit_uri: edit/main/docs/
 
 # Configuration
@@ -106,7 +107,7 @@ markdown_extensions:
   - pymdownx.magiclink:
       normalize_issue_symbols: true
       repo_url_shorthand: true
-      user: NAERM
+      user: sempervent
       repo: s3-rust-data-portal
   - pymdownx.mark
   - pymdownx.smartsymbols
@@ -132,13 +133,12 @@ nav:
   - Repository Overview: repository-overview.md
   - Getting Started:
     - getting-started.md
+    - Upload workflow: upload.md
     - QUICK_START.md
     - local_testing.md
     - MIGRATION_SETUP.md
   - Architecture & Design:
     - architecture.md
-    - PROJECT_STATUS.md
-    - IMPLEMENTATION_SUMMARY.md
   - Operations:
     - DEPLOYMENT.md
     - OPERATIONS.md
@@ -157,6 +157,8 @@ nav:
     - FAST_SETUP.md
   - Development:
     - TODO.md
+    - Project status: PROJECT_STATUS.md
+    - Implementation summary (historical): IMPLEMENTATION_SUMMARY.md
     - CHANGELOG.md
     - cli.md
 
@@ -164,9 +166,7 @@ nav:
 extra:
   social:
     - icon: fontawesome/brands/github
-      link: https://github.com/blacklake/blacklake
-    - icon: fontawesome/brands/docker
-      link: https://hub.docker.com/r/blacklake/blacklake
+      link: https://github.com/sempervent/s3-rust-data-portal
   version:
     provider: mike
 

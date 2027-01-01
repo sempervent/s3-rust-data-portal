@@ -1,41 +1,41 @@
-# Blacklake
+# Blacklake (Rust data portal)
 
-A Rust-based, S3-backed, Git-style data artifact service for managing machine learning models and datasets with version control, content addressing, and metadata search capabilities.
+Repository: [`sempervent/s3-rust-data-portal`](https://github.com/sempervent/s3-rust-data-portal). This is a Rust, S3-backed, Git-style data artifact service for versioned models and datasets, with content addressing and metadata search.
 
-## Features
+This repository is a different codebase from [Python Blacklake](https://sempervent.github.io/blacklake/) (`sempervent/blacklake`). The two projects share a problem domain and a similar name. They do not share a CLI, stack, or documentation site.
 
-- **Git-style Version Control**: Commit, branch, and tag your data artifacts
-- **Content-Addressed Storage**: SHA256-based deduplication with S3 backend
-- **Metadata Search**: JSON Schema validation and PostgreSQL JSONB search
-- **Model Format Support**: ONNX and PyTorch metadata extraction
-- **RESTful API**: HTTP API with JWT/OIDC authentication
-- **Developer CLI**: Command-line interface for common operations
-- **Docker Compose**: Complete development environment with Postgres, MinIO, and Keycloak
-- **Multi-Arch Images**: AMD64 and ARM64 support with Docker Buildx
-- **Production Ready**: Comprehensive monitoring, security, and operations tooling
-- **Performance Testing**: K6-based load, stress, and spike testing
+## Current status
 
-## Architecture
+GitHub Pages hosts documentation only. Committed `blacklake-api` currently does not compile. Local examples need a working isolated stack.
 
-Blacklake consists of six main crates:
+- Docs site: [https://sempervent.github.io/s3-rust-data-portal/](https://sempervent.github.io/s3-rust-data-portal/)
+- Current limitations: [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md)
+- Getting started: [docs/getting-started.md](docs/getting-started.md)
+- Historical week-by-week notes: [docs/CHANGELOG.md](docs/CHANGELOG.md) and root [CHANGELOG.md](CHANGELOG.md)
+
+Upload, search, and retrieve need a local API, object storage, and a JWT. HTTP examples on this page describe the route shape. They are not evidence of a running committed API.
+
+## Workspace crates
+
+The workspace includes these crates:
 
 - **`api`**: Axum HTTP server with REST endpoints
 - **`core`**: Domain types, schemas, and business logic
 - **`index`**: PostgreSQL database access layer
 - **`storage`**: S3-compatible storage with presigned URLs
 - **`modelx`**: ONNX/PyTorch metadata sniffers
-- **`cli`**: Developer command-line interface
+- **`cli`**: Developer command-line interface (`blacklake`)
 
-## 📚 Documentation
+## Documentation
 
-**Comprehensive documentation is available in the [`docs/`](docs/) directory:**
+Published documentation is on the [docs site](https://sempervent.github.io/s3-rust-data-portal/). Source pages live in [`docs/`](docs/):
 
-- **[Project Status](docs/PROJECT_STATUS.md)** - Current project status and completion summary
-- **[Fast Setup](docs/FAST_SETUP.md)** - Quick setup guide with build optimization
-- **[Verification](docs/VERIFICATION.md)** - Comprehensive verification of all systems
-- **[Implementation Summary](docs/IMPLEMENTATION_SUMMARY.md)** - Week-by-week implementation details
-- **[Deployment](docs/DEPLOYMENT.md)** - Production deployment guide
-- **[Operations](docs/OPERATIONS.md)** - Operations runbooks and procedures
+- **[Project status](docs/PROJECT_STATUS.md)** - Current limitations. Not a readiness claim.
+- **[Getting started](docs/getting-started.md)** - Clone and build `blacklake`. Committed `blacklake-api` currently does not compile, so starting the committed local API currently fails.
+- **[Upload workflow](docs/upload.md)** - Upload and retrieve with `blacklake put` and `blacklake get`
+- **[CLI reference](docs/cli.md)** - Current `blacklake` commands
+- **[Documentation index](docs/documentation.md)** - Site map for the published docs
+- **[Changelog](docs/CHANGELOG.md)** - Historical week-by-week implementation notes
 
 ## Quick Start
 
@@ -47,7 +47,7 @@ Blacklake consists of six main crates:
 
 ## Local Initialization
 
-The `blacklake init` command helps you initialize directories and files as BlackLake artifacts with comprehensive metadata templates.
+`blacklake init` takes a path. Confirm flags with `blacklake init --help`. Dry-run and write-mode currently behave differently; see Generated Files.
 
 ### Basic Usage
 
@@ -90,55 +90,57 @@ blacklake init ./dataset --overwrite
 
 ### Generated Files
 
-For directories, `blacklake init` creates:
+Dry-run `blacklake init ./dataset --dry-run` currently prints YAML sidecar names and does not write files. Observed dry-run names for a directory:
+
 - `.bl/_artifact.metadata.yaml` - Directory-level manifest
 - `.bl/*.metadata.yaml` - Per-file metadata sidecars
-- `.bl/policy.yaml` - Access control policy (strict defaults)
-- `.bl/authorization.yaml` - Usage authorization (restrictive defaults)
+- `.bl/policy.yaml` - Access control policy
+- `.bl/authorization.yaml` - Usage authorization
 - `.bl/README.md` - Documentation
 - `.bl/.gitignore` - Git ignore rules
 - `.bl/provenance.yaml` - Lineage information
 
-For single files:
+For single files, dry-run names:
 - `<file>.bl.metadata.yaml` - File metadata sidecar
 - `<file>.bl.authorization.yaml` - Authorization template (if `--with-authorization`)
 
+Write-mode `blacklake init <dir> --recursive` currently creates a different `.bl` layout, then fails. Observed leftover files after that failure: `config.toml`, `metadata.json`, `.gitignore`, `hooks/`, `objects/`, and `refs/`. The process then exits with permission denied. Write-mode init currently stops at that leftover layout.
+
 ### Security Defaults
 
-The init command creates strict security defaults:
-- **No readers or writers** by default
-- **Immutable** content with object locking
-- **No permitted uses** in authorization
-- **All actions prohibited** in policy bindings
-
-Modify the generated files to grant appropriate access for your use case.
+Dry-run output describes restrictive policy and authorization templates. Write-mode init currently fails with permission denied before those YAML sidecars are written.
 
 ### 1. Clone and Setup
 
 ```bash
-git clone <repository-url>
-cd blacklake
+git clone https://github.com/sempervent/s3-rust-data-portal.git
+cd s3-rust-data-portal
 cp env.example .env
 ```
 
 ### 2. Start Infrastructure
 
+The current justfile does not define an `up` recipe. On this host, `just up` currently fails to parse because the justfile uses an unknown setting `DATABASE_URL`. Committed `blacklake-api` currently does not compile, so Compose services that build the API currently fail.
+
 ```bash
-# Start Postgres, MinIO, and Keycloak
+# Intended: start Postgres, MinIO, and Keycloak
 docker compose up -d --wait
 
-# Or using just
+# Intended just recipe. There is no `up` recipe. Currently fails to parse.
 just up
 ```
 
 ## 🚀 Fast Setup Guide
 
+These Fast Setup commands are intended setup notes. They are not a current one-command success path. This host's `just setup-all` currently fails to parse (`unknown setting DATABASE_URL`). API image builds currently fail because committed `blacklake-api` does not compile. First-path CLI build: `cargo build -p blacklake-cli`.
+
 ### ⚡ **One-Command Setup**
 ```bash
-# Complete setup: build all images and start development stack
+# Intended complete setup: build all images and start development stack.
+# Currently does not succeed as a committed one-command setup: API image build currently fails because committed `blacklake-api` does not compile.
 ./quick-setup.sh
 
-# Or using just (if available)
+# Intended just recipe. Currently fails to parse (`unknown setting DATABASE_URL`).
 just setup-all
 ```
 
@@ -160,8 +162,10 @@ just setup-all
 ```
 
 #### **Using Docker Buildx Bake (DRY Approach)**
+Bake groups that compile `blacklake-api` currently fail because committed `blacklake-api` does not compile.
+
 ```bash
-# Build all images locally with caching
+# Intended: build all images locally with caching. API targets currently fail.
 docker buildx bake --set *.output=type=docker local
 
 # Build specific groups
@@ -174,20 +178,22 @@ docker buildx bake --set *.output=type=docker --parallel all
 ```
 
 #### **Using Just Commands**
+These are intended just recipes. This host's `just` currently fails to parse the justfile (`unknown setting DATABASE_URL`).
+
 ```bash
-# Complete setup
+# Intended complete setup. Currently fails to parse.
 just setup-all
 
-# Quick development
+# Intended quick development. Currently fails to parse.
 just setup-dev
 
-# Production setup
+# Intended production setup. Currently fails to parse.
 just setup-prod
 
-# Build all images
+# Intended: build all images. Currently fails to parse.
 just build-all
 
-# Build core services
+# Intended: build core services. Currently fails to parse.
 just build-core
 ```
 
@@ -207,20 +213,20 @@ The `docker-bake.hcl` defines optimized build groups:
 
 #### **First Time Setup**
 ```bash
-# Option 1: One command (easiest)
+# Intended option 1: one command. Currently does not succeed as committed one-command setup.
 ./quick-setup.sh
 
-# Option 2: Optimized build (fastest)
+# Intended option 2: optimized build
 ./build-optimized.sh dev
 
-# Option 3: Manual (most control)
+# Intended option 3: manual. API image currently fails to build.
 docker buildx bake --set *.output=type=docker local
 docker compose --profile dev up -d --wait
 ```
 
 #### **Daily Development**
 ```bash
-# Quick start
+# Intended quick start. Currently fails to parse.
 just setup-dev
 
 # With specific features
@@ -229,15 +235,17 @@ docker compose --profile dev --profile search-os up -d
 
 #### **Production Deployment**
 ```bash
-# Build production images
+# Intended: build production images
 ./build-optimized.sh prod
 
-# Or using just
+# Intended just recipe. Currently fails to parse.
 just setup-prod
 ```
 
 ### 🌐 **Access Points After Setup**
-- **API**: http://localhost:8080
+These are intended URLs when a working isolated stack exists. They are not the current result of setup. Committed `blacklake-api` currently does not compile, and this host's `just` currently fails to parse the justfile.
+
+- **API** (intended, when a working isolated stack is running): http://localhost:8080
 - **UI**: http://localhost:8080 (served by gateway)
 - **Grafana**: http://localhost:3000 (admin/admin)
 - **Solr**: http://localhost:8983
@@ -247,16 +255,16 @@ just setup-prod
 ### 📚 **For More Details**
 See [FAST_SETUP.md](FAST_SETUP.md) for comprehensive build strategies and optimization tips.
 
-## Week 5: Production Operations
+## Container, Compose, and monitoring commands
 
-BlackLake now includes comprehensive production-ready features:
+The repository includes Docker Bake files, Compose profiles, and K6 scripts. The commands below show how those files are invoked. They are not a production deployment record. GitHub Pages carries documentation only. API image builds currently fail because committed `blacklake-api` does not compile.
 
 ### Multi-Architecture Support
 
-Build and deploy on both AMD64 and ARM64 platforms:
+These bake commands are intended. API targets currently fail because committed `blacklake-api` does not compile.
 
 ```bash
-# Build multi-arch images
+# Intended: build multi-arch images. API targets currently fail.
 docker buildx bake all
 
 # Build and push to registry
@@ -268,10 +276,10 @@ docker buildx bake api ui
 
 ### Docker Compose Profiles
 
-Use different profiles for different environments:
+These Compose profiles are intended. Starting the committed API currently fails because `blacklake-api` does not compile.
 
 ```bash
-# Development (default)
+# Intended development profile. API currently fails to build.
 docker compose --profile dev up -d
 
 # Production with monitoring
@@ -289,10 +297,10 @@ docker compose --profile dev --profile ml up -d
 
 ### Performance Testing
 
-Run comprehensive performance tests with K6:
+These are intended K6 just recipes. This host's `just` currently fails to parse the justfile.
 
 ```bash
-# Load testing
+# Intended load testing. Currently fails to parse.
 just k6-load
 
 # Stress testing
@@ -316,24 +324,26 @@ Access monitoring dashboards:
 
 ### Operations
 
+These are intended just recipes. This host's `just` currently fails to parse the justfile.
+
 ```bash
-# View logs
+# Intended: view logs. Currently fails to parse.
 just logs
 
-# Backup database
+# Intended: backup database. Currently fails to parse.
 just backup
 
-# Security scan
+# Intended: security scan. Currently fails to parse.
 just scan
 
-# Clean up
+# Intended: clean up. Currently fails to parse.
 just clean
 ```
 
 ### 3. Run Database Migrations
 
 ```bash
-# Run migrations
+# Intended just recipe. Currently fails to parse (`unknown setting DATABASE_URL`).
 just migrate
 
 # Or manually
@@ -342,18 +352,28 @@ SQLX_OFFLINE=true sqlx migrate run
 
 ### 4. Build and Run
 
+First-path readers should build the CLI. See [Getting started](docs/getting-started.md) and [Project status](docs/PROJECT_STATUS.md).
+
 ```bash
-# Build the project
-just build
-
-# Run the API server
-just run
-
-# Or manually
-cargo run -p api
+# Build the CLI
+cargo build -p blacklake-cli
+./target/debug/blacklake --help
 ```
 
-The API server will be available at `http://localhost:8080`.
+Committed `blacklake-api` currently does not compile. The current justfile does not define a `run` recipe. On this host, `just --list` currently fails because the justfile uses an unknown setting `DATABASE_URL`.
+
+The commands below are intended API-run commands. They currently fail. They do not currently make the API server available at `http://localhost:8080`.
+
+```bash
+# Intended: build the project (just currently fails to parse; workspace build includes the API crate)
+just build
+
+# Intended: run the API server (just currently fails to parse; there is no `run` recipe)
+just run
+
+# Intended: run the API crate. Currently fails: workspace package is `blacklake-api`, and committed `blacklake-api` does not compile.
+cargo run -p api
+```
 
 ### 5. CLI-First Workflow
 
@@ -393,6 +413,8 @@ curl -X POST http://localhost:8080/v1/repos \
 ```
 
 ### Initialize Upload
+
+HTTP route shape: `POST /v1/repos/<REPO>/upload-init`. Committed `blacklake-api` currently does not compile.
 
 ```bash
 curl -X POST http://localhost:8080/v1/repos/my-models/upload-init \
@@ -467,38 +489,17 @@ blacklake repo list
 
 ### Upload and Commit
 
+Upload a local file with `put`. Live `commit` usage is `blacklake commit [OPTIONS] --message <MESSAGE>`. These examples need a working local API and JWT.
+
 ```bash
-# Initialize upload
-blacklake upload-init \
-  --repo my-dataset \
-  --path data/train.json \
-  --file ./train.json \
-  --type application/json
+# Upload and commit a local file
+blacklake put my-dataset main ./train.json --path data/train.json
 
-# Upload file using the presigned URL
-curl -X PUT -T train.json "https://presigned-url-here"
-
-# Create commit
-echo '[
-  {
-    "op": "add",
-    "path": "data/train.json",
-    "sha256": "b94d27b9934d3e08a52e52d7da7dabfac484efe37a5380ee9088f7ace2efcde9",
-    "meta": {
-      "name": "Training Data",
-      "description": "Training dataset",
-      "version": "1.0.0",
-      "tags": ["dataset", "training"]
-    }
-  }
-]' > changes.json
-
-blacklake commit \
-  --repo my-dataset \
-  --ref main \
-  --message "Add training data" \
-  --changes changes.json
+# Commit staged changes
+blacklake commit --message "Add training data"
 ```
+
+Confirm flags with `blacklake put --help` and `blacklake commit --help`.
 
 ## Development
 
@@ -521,35 +522,37 @@ blacklake/
 
 ### Development Commands
 
+The current justfile does not define `run`. This host's `just --list` currently fails with `unknown setting DATABASE_URL`. Treat the recipes below as intended development commands. They are not evidence that the API currently starts. First-path CLI build: `cargo build -p blacklake-cli`. Current limitations: [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md).
+
 ```bash
-# Build all crates
+# Intended: build all crates (just currently fails to parse)
 just build
 
-# Run API server
+# Intended: run API server (just currently fails to parse; there is no `run` recipe)
 just run
 
-# Run tests
+# Intended: run tests
 just test
 
-# Check code
+# Intended: check code
 just check
 
-# Run clippy
+# Intended: run clippy
 just clippy
 
-# Format code
+# Intended: format code
 just fmt
 
-# Start infrastructure
+# Intended: start infrastructure
 just up
 
-# Stop infrastructure
+# Intended: stop infrastructure
 just down
 
-# Run migrations
+# Intended: run migrations
 just migrate
 
-# Prepare sqlx data
+# Intended: prepare sqlx data
 just prepare
 ```
 
@@ -622,7 +625,7 @@ Currently uses mock authentication. In production, integrate with:
 2. Create a feature branch
 3. Make your changes
 4. Add tests
-5. Run `just test` and `just clippy`
+5. Intended checks: `just test` and `just clippy` currently fail to parse on this host.
 6. Submit a pull request
 
 ## License
@@ -732,15 +735,16 @@ curl "http://localhost:8080/v1/repos/mylab/rdf/main/datasets/demo.csv?format=jso
 
 ### CLI Usage
 
-#### Commit with RDF Emission
+#### Put with RDF Emission
+
+Live `put` accepts `--emit-rdf`. Live `commit` usage is `blacklake commit --message <MESSAGE>`.
 
 ```bash
-blacklake commit \
-  --repo mylab \
-  --ref main \
-  --message "Add dataset with RDF" \
-  --put "datasets/demo.csv:sha256-hash:meta.json" \
-  --emit-rdf
+blacklake put mylab main ./demo.csv --path datasets/demo.csv --emit-rdf
+```
+
+```bash
+blacklake commit --message "Add dataset with RDF"
 ```
 
 #### Get RDF
@@ -891,33 +895,23 @@ Copy `ui/env.example` to `ui/.env.development` and configure:
 - `VITE_OIDC_ISSUER`: OIDC provider URL (default: http://localhost:8081/realms/master)
 - `VITE_OIDC_CLIENT_ID`: OIDC client ID (default: blacklake)
 
-## Project Status
+## Current limitations
 
-**BlackLake has successfully completed Weeks 1-8 of the development roadmap and is production-ready.**
+GitHub Pages hosts documentation only. Committed `blacklake-api` currently does not compile. Local examples need a working isolated stack.
 
-### ✅ Completed Features (Weeks 1-8)
+See [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md) for the current status page.
 
-- **Week 1**: Core Infrastructure - Rust API, PostgreSQL, S3 storage, Git-style version control
-- **Week 2**: Search & Metadata - JSONB search, Dublin Core schema, RDF generation
-- **Week 3**: Security & Multi-Tenancy - OIDC/JWT auth, RBAC, input validation, rate limiting
-- **Week 4**: Governance & Safety Rails - Branch protection, quotas, webhooks, exports
-- **Week 5**: Operational Hardening - Multi-arch builds, Docker Compose, monitoring, K6 testing
-- **Week 6**: Advanced Search & Sessions - Solr integration, server sessions, CSRF protection
-- **Week 7**: Enterprise Hardening - Multi-tenant ABAC, data classification, SDKs, Helm charts
-- **Week 8**: Federation & AI Features - External connectors, semantic search, mobile UX, compliance
+Historical week-by-week notes are kept in [CHANGELOG.md](CHANGELOG.md) and [docs/CHANGELOG.md](docs/CHANGELOG.md). Those notes are historical. They are not current status.
 
-### 🔄 Carryover Items
-
-- **Week 9**: Reliability/DR, cost controls, governance hardening, documentation site (not implemented)
-- **Week 3**: Some security and infrastructure items remain as carryover
-
-### 📋 Future Roadmap
-
-See [TODO.md](TODO.md) for detailed carryover items and future enhancement ideas.
+See [TODO.md](TODO.md) for remaining notes and later ideas. Current status is on [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md).
 
 ## Documentation
 
-- **API Documentation**: Available at `/openapi.json` endpoint
+- Docs site: [https://sempervent.github.io/s3-rust-data-portal/](https://sempervent.github.io/s3-rust-data-portal/)
+- **Project status**: [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md)
+- **Getting started**: [docs/getting-started.md](docs/getting-started.md)
+- **Upload workflow**: [docs/upload.md](docs/upload.md)
+- **CLI reference**: [docs/cli.md](docs/cli.md)
 - **Operations Guide**: See [docs/OPERATIONS.md](docs/OPERATIONS.md)
 - **Deployment Guide**: See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)
 - **Search Documentation**: See [docs/SEARCH.md](docs/SEARCH.md)
@@ -930,7 +924,7 @@ See [TODO.md](TODO.md) for detailed carryover items and future enhancement ideas
 2. Create a feature branch
 3. Make your changes
 4. Add tests
-5. Run `just test` and `just clippy`
+5. Intended checks: `just test` and `just clippy` currently fail to parse on this host.
 6. Submit a pull request
 
 ## License

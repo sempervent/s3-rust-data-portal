@@ -1,342 +1,142 @@
-# Blacklake
+# Repository and crate overview
 
-A Rust-based, S3-backed, Git-style data artifact service for managing machine learning models and datasets with version control, content addressing, and metadata search capabilities.
+This page describes the `sempervent/s3-rust-data-portal` workspace: crates, binaries, and the HTTP routes registered in `crates/api`. It is not the documentation home. Use [Documentation index](documentation.md) for the site map, or [Blacklake (Rust data portal)](index.md) for product identity.
 
-## Features
+GitHub Pages publishes docs only. Local HTTP examples need a working isolated stack. The committed `blacklake-api` crate currently does not compile.
 
-- **Git-style Version Control**: Commit, branch, and tag your data artifacts
-- **Content-Addressed Storage**: SHA256-based deduplication with S3 backend
-- **Metadata Search**: JSON Schema validation and PostgreSQL JSONB search
-- **Model Format Support**: ONNX and PyTorch metadata extraction
-- **RESTful API**: HTTP API with JWT/OIDC authentication
-- **Developer CLI**: Command-line interface for common operations
-- **Docker Compose**: Complete development environment with Postgres, MinIO, and Keycloak
-- **Multi-Arch Images**: AMD64 and ARM64 support with Docker Buildx
-- **Production Ready**: Comprehensive monitoring, security, and operations tooling
-- **Performance Testing**: K6-based load, stress, and spike testing
+## Workspace crates
 
-## Architecture
+`Cargo.toml` lists these workspace members:
 
-Blacklake consists of six main crates:
+| Crate | Role |
+| --- | --- |
+| `api` | Axum HTTP server (`blacklake-api`) |
+| `core` | Domain types, schemas, and request bodies |
+| `index` | PostgreSQL access |
+| `storage` | S3-compatible storage and presigned URLs |
+| `modelx` | ONNX/PyTorch metadata sniffers |
+| `cli` | `blacklake` command-line interface |
+| `connectors` | Connector integration |
 
-- **`api`**: Axum HTTP server with REST endpoints
-- **`core`**: Domain types, schemas, and business logic
-- **`index`**: PostgreSQL database access layer
-- **`storage`**: S3-compatible storage with presigned URLs
-- **`modelx`**: ONNX/PyTorch metadata sniffers
-- **`cli`**: Developer command-line interface
+Build the CLI with `cargo build -p blacklake-cli`. The binary name is `blacklake`.
 
-## 📚 Documentation
+## CLI entry points
 
-**Comprehensive documentation is available in this site:**
-
-- **[Project Status](PROJECT_STATUS.md)** - Current project status and completion summary
-- **[Fast Setup](FAST_SETUP.md)** - Quick setup guide with build optimization
-- **[Verification](VERIFICATION.md)** - Comprehensive verification of all systems
-- **[Implementation Summary](IMPLEMENTATION_SUMMARY.md)** - Week-by-week implementation details
-- **[Deployment](DEPLOYMENT.md)** - Production deployment guide
-- **[Operations](OPERATIONS.md)** - Operations runbooks and procedures
-
-## Quick Start
-
-### Prerequisites
-
-- Rust 1.70+
-- Docker and Docker Compose
-- `just` command runner (optional, for dev commands)
-
-## Local Initialization
-
-The `blacklake init` command helps you initialize directories and files as BlackLake artifacts with comprehensive metadata templates.
-
-### Basic Initialization
+Upload and retrieve of repository objects use `put` and `get`. `init` takes a path. Confirm flags on your build:
 
 ```bash
-# Initialize a new BlackLake repository
-blacklake init
-
-# Initialize with a specific name
-blacklake init --name "my-ml-project"
-
-# Initialize with custom metadata
-blacklake init --name "my-project" --description "Machine Learning Pipeline"
+cargo build -p blacklake-cli
+./target/debug/blacklake --help
+./target/debug/blacklake put --help
+./target/debug/blacklake get --help
+./target/debug/blacklake init --help
 ```
-
-### Advanced Initialization
 
 ```bash
-# Initialize with comprehensive metadata
-blacklake init \
-  --name "advanced-ml-project" \
-  --description "Advanced Machine Learning Pipeline with MLOps" \
-  --author "Data Science Team" \
-  --license "MIT" \
-  --tags "ml,ai,pipeline,production" \
-  --version "1.0.0"
+./target/debug/blacklake repo create my-repo
+echo "Hello, BlackLake!" > /tmp/hello.txt
+./target/debug/blacklake --token "$TOKEN" put my-repo main /tmp/hello.txt \
+  --path data/hello.txt \
+  --non-interactive
+./target/debug/blacklake --token "$TOKEN" get my-repo main data/hello.txt --out /tmp/hello.out
 ```
 
-### Initialization Options
+`repo create` takes a repository name only. Details: [CLI reference](cli.md) and [Upload workflow](upload.md).
 
-The `blacklake init` command supports various options:
+### `init` metadata files
+
+Dry-run `blacklake init ./my-project --recursive --dry-run` currently prints YAML sidecar names and writes no files. That is the documented preview path:
 
 ```bash
-blacklake init [OPTIONS]
-
-Options:
-  -n, --name <NAME>              Repository name
-  -d, --description <DESCRIPTION> Repository description
-  -a, --author <AUTHOR>          Repository author
-  -l, --license <LICENSE>        Repository license
-  -t, --tags <TAGS>              Comma-separated tags
-  -v, --version <VERSION>        Repository version
-  -f, --force                    Overwrite existing repository
-  -h, --help                     Print help
+./target/debug/blacklake init ./my-project --recursive --dry-run
 ```
 
-### Generated Structure
+Observed dry-run names for a directory:
 
-After initialization, you'll have:
+- `.bl/_artifact.metadata.yaml`
+- `.bl/*.metadata.yaml`
+- `.bl/policy.yaml`
+- `.bl/authorization.yaml`
+- `.bl/README.md`
+- `.bl/.gitignore`
+- `.bl/provenance.yaml`
+
+Write-mode `blacklake init ./my-project --recursive` currently creates a different `.bl/` layout, then fails. Observed leftover files after that failure:
 
 ```
 my-project/
-├── .blacklake/
-│   ├── config.toml          # Repository configuration
-│   ├── metadata.json       # Repository metadata
-│   └── .gitignore          # BlackLake-specific gitignore
-├── data/                    # Your data files
-├── models/                  # ML models
-├── datasets/               # Training datasets
-└── README.md               # Project documentation
+├── .bl/
+│   ├── config.toml
+│   ├── metadata.json
+│   ├── .gitignore
+│   ├── hooks/
+│   ├── objects/
+│   └── refs/
+└── ... existing project files ...
 ```
 
-### Configuration File
+The process then exits with permission denied. Write-mode init currently stops at that leftover layout. The generated `.bl/config.toml` still names `blacklake-cli hooks ...` even though the current CLI has no `hooks` subcommand.
 
-The `.blacklake/config.toml` file contains:
+## Current HTTP routes
 
-```toml
-[repository]
-name = "my-project"
-description = "Machine Learning Pipeline"
-author = "Data Science Team"
-license = "MIT"
-version = "1.0.0"
-tags = ["ml", "ai", "pipeline"]
+Routes below are registered in committed `crates/api`. Paths use `/v1`, not `/api/v1`. Calls need a JWT except `/live`, `/ready`, and `/metrics`.
 
-[storage]
-backend = "s3"
-bucket = "blacklake"
-region = "us-east-1"
+### Health
 
-[search]
-backend = "postgres"
-index_metadata = true
-index_content = true
+- `GET /live`
+- `GET /ready`
+- `GET /metrics`
 
-[auth]
-provider = "oidc"
-issuer = "https://keycloak.example.com/realms/blacklake"
-```
+### Repositories and objects
 
-### Metadata Template
+- `POST /v1/repos` — create. Body: `{"name":"<REPO>"}` (`CreateRepoRequest`)
+- `GET /v1/repos` — list
+- `POST /v1/repos/<REPO>/upload-init` — body: `path`, `size`, optional `media_type`
+- `POST /v1/repos/<REPO>/commit` — body: `ref`, `message`, `changes`, `expected_parent`
+- `GET /v1/repos/<REPO>/tree/<REF>`
+- `GET /v1/repos/<REPO>/blob/<REF>/<PATH>`
+- `GET /v1/repos/<REPO>/rdf/<REF>/<PATH>`
+- `GET /v1/repos/<REPO>/search`
 
-The `metadata.json` file provides a comprehensive template:
+There is no `GET /v1/repos/<REPO>` route in `main.rs`. OpenAPI text that lists that path is not registered on the router. There is no `POST /v1/repos/<REPO>/upload` route.
 
-```json
-{
-  "repository": {
-    "name": "my-project",
-    "description": "Machine Learning Pipeline",
-    "author": "Data Science Team",
-    "license": "MIT",
-    "version": "1.0.0",
-    "tags": ["ml", "ai", "pipeline"],
-    "created_at": "2024-01-15T10:00:00Z",
-    "updated_at": "2024-01-15T10:00:00Z"
-  },
-  "data": {
-    "format": "mixed",
-    "size": "0B",
-    "files": 0,
-    "directories": 0
-  },
-  "models": {
-    "count": 0,
-    "formats": [],
-    "total_size": "0B"
-  },
-  "datasets": {
-    "count": 0,
-    "formats": [],
-    "total_size": "0B"
-  },
-  "dependencies": {
-    "python": [],
-    "r": [],
-    "julia": [],
-    "other": []
-  },
-  "environment": {
-    "os": "linux",
-    "python_version": "3.11",
-    "r_version": "4.3",
-    "julia_version": "1.9"
-  },
-  "workflow": {
-    "stages": [],
-    "pipeline": [],
-    "artifacts": []
-  },
-  "compliance": {
-    "data_classification": "internal",
-    "retention_policy": "7y",
-    "access_control": "team",
-    "audit_logging": true
-  }
-}
-```
+### Search
 
-## Development Setup
+- CLI and `main.rs`: `GET /v1/repos/<REPO>/search`. The CLI maps `--q` to the query parameter `query`.
+- Solr module: `GET /v1/search` (and `/v1/search/suggest`, `/v1/search/schema`, `/v1/search/status`, `/v1/search/reindex`)
 
-### 1. Clone and Build
+Older pages used `GET /api/v1/search`. That path is not the current CLI contract.
+
+### Example curl
+
+These examples need a running API. They do not prove the committed API binary currently builds.
 
 ```bash
-git clone https://github.com/NAERM/s3-rust-data-portal.git
-cd s3-rust-data-portal
-
-# Build all crates
-cargo build --workspace
-
-# Run tests
-cargo test --workspace
-```
-
-### 2. Start Services
-
-```bash
-# Start all services
-docker-compose up -d
-
-# Or use just (if installed)
-just up-dev
-```
-
-### 3. Initialize Repository
-
-```bash
-# Initialize a new repository
-blacklake init --name "my-ml-project"
-
-# Add some data
-echo "Hello, BlackLake!" > data/hello.txt
-blacklake add data/hello.txt
-
-# Commit the changes
-blacklake commit -m "Initial commit"
-```
-
-## API Usage
-
-### Authentication
-
-```bash
-# Get JWT token from Keycloak
-curl -X POST http://localhost:8081/realms/blacklake/protocol/openid-connect/token \
-  -H "Content-Type: application/x-www-form-urlencoded" \
-  -d "username=admin&password=admin&grant_type=password&client_id=blacklake"
-```
-
-### Repository Operations
-
-```bash
-# Create repository
-curl -X POST http://localhost:8080/api/v1/repos \
+curl -X POST http://localhost:8080/v1/repos \
   -H "Authorization: Bearer $JWT_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{"name": "my-repo", "description": "My ML Repository"}'
+  -d '{"name": "my-repo"}'
 
-# List repositories
-curl -X GET http://localhost:8080/api/v1/repos \
+curl -X GET http://localhost:8080/v1/repos \
   -H "Authorization: Bearer $JWT_TOKEN"
 
-# Upload file
-curl -X POST http://localhost:8080/api/v1/repos/my-repo/upload \
-  -H "Authorization: Bearer $JWT_TOKEN" \
-  -F "file=@data/model.onnx"
-```
-
-### Search Operations
-
-```bash
-# Search files
-curl -X GET "http://localhost:8080/api/v1/search?q=model&type=onnx" \
-  -H "Authorization: Bearer $JWT_TOKEN"
-
-# Search by metadata
-curl -X POST http://localhost:8080/api/v1/search \
+curl -X POST http://localhost:8080/v1/repos/my-repo/upload-init \
   -H "Authorization: Bearer $JWT_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{"query": {"metadata.tags": "production"}, "limit": 10}'
+  -d '{"path":"data/hello.txt","size":18,"media_type":"text/plain"}'
+
+curl -X GET "http://localhost:8080/v1/repos/my-repo/search?query=hello&limit=10" \
+  -H "Authorization: Bearer $JWT_TOKEN"
+
+curl -X GET http://localhost:8080/v1/repos/my-repo/tree/main \
+  -H "Authorization: Bearer $JWT_TOKEN"
 ```
 
-## Production Deployment
+After `upload-init`, `PUT` the file to the returned `upload_url`, then `POST /v1/repos/my-repo/commit`. Prefer `blacklake put` for that sequence.
 
-### Docker Compose
+## Related
 
-```bash
-# Production deployment
-docker-compose -f docker-compose.prod.yml up -d
-
-# With custom configuration
-BLACKLAKE_DOMAIN=blacklake.example.com docker-compose -f docker-compose.prod.yml up -d
-```
-
-### Kubernetes
-
-```bash
-# Deploy to Kubernetes
-kubectl apply -f k8s/
-
-# With Helm
-helm install blacklake ./helm/blacklake -f helm/blacklake/values.yaml
-```
-
-## Monitoring
-
-### Health Checks
-
-```bash
-# API health
-curl http://localhost:8080/health
-
-# Database health
-curl http://localhost:8080/health/db
-
-# Storage health
-curl http://localhost:8080/health/storage
-```
-
-### Metrics
-
-- **Prometheus**: http://localhost:9090
-- **Grafana**: http://localhost:3000 (admin/admin)
-- **Jaeger**: http://localhost:16686
-
-## Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Add tests
-5. Submit a pull request
-
-## License
-
-MIT License - see [LICENSE](https://github.com/NAERM/s3-rust-data-portal/blob/main/LICENSE) file for details.
-
-## Support
-
-- **Documentation**: [Home](index.md)
-- **Issues**: https://github.com/NAERM/s3-rust-data-portal/issues
-- **Discussions**: https://github.com/NAERM/s3-rust-data-portal/discussions
-
-
+- [Documentation index](documentation.md)
+- [Getting started](getting-started.md)
+- [Project status](PROJECT_STATUS.md)
+- [Source repository](https://github.com/sempervent/s3-rust-data-portal)

@@ -2,7 +2,7 @@
 
 ## Overview
 
-This guide provides comprehensive instructions for setting up and managing active-standby configurations for BlackLake API with database replication, including failover procedures and promotion protocols.
+This guide records intended active-standby setup for the BlackLake API. Committed `blacklake-api` currently does not compile, so starting the committed API currently fails. Health checks assume a working isolated stack. See [Project status](PROJECT_STATUS.md).
 
 ## Architecture
 
@@ -336,9 +336,9 @@ curl -f http://active_api:8080/health/redis
 
 ```bash
 # Test basic API operations
-curl -X GET http://active_api:8080/api/v1/repos
-curl -X POST http://active_api:8080/api/v1/repos -d '{"name":"test"}'
-curl -X GET http://active_api:8080/api/v1/repos/test
+curl -X GET http://active_api:8080/v1/repos
+curl -X POST http://active_api:8080/v1/repos -H "Content-Type: application/json" -d '{"name":"test"}'
+curl -X GET http://active_api:8080/v1/repos/test/tree/main
 ```
 
 ## Monitoring and Alerting

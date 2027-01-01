@@ -1,9 +1,12 @@
 # BlackLake Multi-Architecture Images Guide
-# Week 5: Container image strategy and optimization
+
+## Week 5: Container image strategy and optimization
+
+Committed `blacklake-api` currently does not compile. The API image build currently fails. Compose `api` currently fails to build for the same reason. See [Project status](PROJECT_STATUS.md).
 
 ## Overview
 
-BlackLake uses Docker Buildx and docker-bake.hcl to build multi-architecture container images supporting both AMD64 and ARM64 platforms. This guide covers the image strategy, build process, and optimization techniques.
+BlackLake uses Docker Buildx and docker-bake.hcl to build multi-architecture container images supporting both AMD64 and ARM64 platforms. This guide covers the image strategy, build process, and optimization techniques. The API image recipes below are intended Dockerfiles and bake targets. They currently fail because committed `blacklake-api` does not compile.
 
 ## Image Architecture
 
@@ -85,6 +88,8 @@ target "ui" {
 All images use multi-stage builds for optimization:
 
 #### API Dockerfile
+This is an intended API Dockerfile. `RUN cargo build --release --bin api` currently fails because committed `blacklake-api` does not compile. `Dockerfile.api` in this repository also runs a release `api` bin build.
+
 ```dockerfile
 # Planner stage
 FROM rust:1.75-slim as planner
@@ -99,6 +104,7 @@ WORKDIR /app
 COPY --from=planner /app/recipe.json recipe.json
 RUN cargo chef cook --release --recipe-path recipe.json
 COPY . .
+# Intended API bin build. Currently fails because committed `blacklake-api` does not compile.
 RUN cargo build --release --bin api
 
 # Runtime stage
@@ -159,23 +165,27 @@ LABEL org.opencontainers.image.licenses="MIT"
 ### Local Development
 
 #### Build Single Architecture
+These API image builds currently fail because committed `blacklake-api` does not compile.
+
 ```bash
-# Build for current platform
+# Intended: build API image for current platform. Currently fails.
 docker build -t blacklake-api:local .
 
-# Build for specific platform
+# Intended: build for specific platform. Currently fails.
 docker build --platform linux/amd64 -t blacklake-api:amd64 .
 ```
 
 #### Build Multi-Architecture
+These are intended just bake recipes. This host's `just` currently fails to parse the justfile (`unknown setting DATABASE_URL`). API bake targets currently fail because committed `blacklake-api` does not compile.
+
 ```bash
-# Build all targets locally
+# Intended: build all targets locally. Currently fails to parse.
 just bake
 
-# Build specific target
+# Intended: build specific target. Currently fails to parse.
 just bake-target api
 
-# Build for specific platform
+# Intended: build for specific platform. Currently fails to parse.
 just bake-platform linux/arm64 api
 ```
 
@@ -199,7 +209,7 @@ just bake-platform linux/arm64 api
 
 #### Build Commands
 ```bash
-# Build and push all images
+# Intended: build and push all images. Currently fails to parse.
 just bake-push
 
 # Build specific target
@@ -237,6 +247,7 @@ RUN cargo fetch
 
 # Copy source code last
 COPY src/ ./src/
+# Intended release build. An API image build currently fails because committed `blacklake-api` does not compile.
 RUN cargo build --release
 ```
 
@@ -403,6 +414,8 @@ docker buildx build --provenance=mode=max --push .
 ### Health Checks
 
 #### Container Health
+This healthcheck is intended for a running API container. The committed API image currently fails to build because `blacklake-api` does not compile. `/live` is an intended check only when a working isolated stack is running.
+
 ```dockerfile
 HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
   CMD curl -f http://localhost:8080/live || exit 1
@@ -489,7 +502,7 @@ docker exec blacklake-api top
 
 ## References
 
-- [Docker Buildx Documentation](https://docs.docker.com/buildx/)
-- [Multi-Architecture Builds](https://docs.docker.com/buildx/multi-platform/)
+- [Docker Buildx Documentation](https://docs.docker.com/reference/cli/docker/buildx/)
+- [Multi-Architecture Builds](https://docs.docker.com/build/building/multi-platform/)
 - [OCI Image Specification](https://github.com/opencontainers/image-spec)
 - [BlackLake Deployment Guide](DEPLOYMENT.md)

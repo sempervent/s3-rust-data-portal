@@ -10,43 +10,54 @@ This guide provides a quick setup for the BlackLake data platform with optimized
 
 ## Quick Start
 
+Committed `blacklake-api` currently does not compile. A workspace release build currently fails. Start with the CLI build. See [Getting started](getting-started.md) and [Project status](PROJECT_STATUS.md).
+
 ### 1. Clone and Build
 
 ```bash
-git clone https://github.com/your-org/blacklake.git
-cd blacklake
+git clone https://github.com/sempervent/s3-rust-data-portal.git
+cd s3-rust-data-portal
 
-# Build all crates with optimizations
+# Build the CLI
+cargo build -p blacklake-cli
+./target/debug/blacklake --help
+```
+
+An intended workspace release build is:
+
+```bash
+# Intended workspace release build. Currently fails because committed `blacklake-api` does not compile.
 cargo build --workspace --release
 
-# Run tests
+# Intended workspace tests. Currently fail for the same compile limitation.
 cargo test --workspace
 ```
 
 ### 2. Start Services
 
+These Compose commands are setup notes. HTTP examples need a working isolated stack. The committed API crate currently does not compile. This host's `just --list` currently fails with `unknown setting DATABASE_URL`.
+
 ```bash
-# Start all services with optimized configuration
+# Start Compose services
 docker-compose up -d
 
-# Or use just (if installed)
+# Intended just recipe. Currently fails to parse.
 just up-dev
 ```
 
 ### 3. Verify Setup
 
+Liveness and readiness checks assume a running local API. They are not evidence that the committed API currently builds.
+
 ```bash
-# Check all services are running
+# Check Compose service status
 docker-compose ps
 
-# Check API health
-curl http://localhost:8080/health
+# Intended API health check, when a local stack is running
+curl http://localhost:8080/live
 
-# Check database health
-curl http://localhost:8080/health/db
-
-# Check storage health
-curl http://localhost:8080/health/storage
+# Intended readiness check, when a local stack is running
+curl http://localhost:8080/ready
 ```
 
 ## Optimized Build Configuration
@@ -64,8 +75,10 @@ strip = true
 
 ### **Docker Build Optimizations**
 
+The image build below is an intended API image recipe. It currently fails because committed `blacklake-api` does not compile, matching the Quick Start compile limitation on this page. Compose `api` currently fails to build for the same reason.
+
 ```dockerfile
-# Multi-stage build for smaller images
+# Intended multi-stage API image. Currently fails because committed `blacklake-api` does not compile.
 FROM rust:1.70-slim as builder
 WORKDIR /app
 COPY . .
@@ -91,33 +104,37 @@ CACHE_TTL=3600
 
 ### **Using Just Commands**
 
+These are intended just recipes. This host's `just --list` currently fails with `unknown setting DATABASE_URL`. `just clean-build` is not defined in the current justfile.
+
 ```bash
-# Show all available commands
+# Intended: show available commands. Currently fails to parse.
 just --list
 
-# Start development environment
+# Intended: start development environment
 just up-dev
 
-# Run tests
+# Intended: run tests
 just test
 
-# Build optimized release
+# Intended: build optimized release
 just build-release
 
-# Clean and rebuild
+# Intended: clean and rebuild
 just clean-build
 ```
 
 ### **Hot Reload Development**
 
+These are intended just recipes. This host's `just` currently fails to parse the justfile (`unknown setting DATABASE_URL`).
+
 ```bash
-# Start with hot reload
+# Intended: start with hot reload. Currently fails to parse.
 just dev
 
-# Watch for changes
+# Intended: watch for changes. Currently fails to parse.
 just watch
 
-# Run specific tests
+# Intended: run specific tests. Currently fail to parse.
 just test-unit
 just test-integration
 ```
@@ -192,8 +209,11 @@ curl -X POST http://localhost:3000/api/dashboards/db \
 ### **Common Issues**
 
 1. **Build Failures**
+
+   Committed `blacklake-api` currently does not compile, so a workspace rebuild currently fails. Build the CLI with `cargo build -p blacklake-cli`.
+
    ```bash
-   # Clean and rebuild
+   # Intended workspace rebuild. Currently fails because committed `blacklake-api` does not compile.
    cargo clean
    cargo build --workspace
    ```
@@ -237,10 +257,12 @@ curl -X POST http://localhost:3000/api/dashboards/db \
 
 ## Production Deployment
 
+These commands are intended deployment notes. They currently cannot start the committed API, because `blacklake-api` does not compile.
+
 ### **Docker Compose Production**
 
 ```bash
-# Production deployment
+# Intended production deployment. Currently fails because committed `blacklake-api` does not compile.
 docker-compose -f docker-compose.prod.yml up -d
 
 # With custom configuration
@@ -269,4 +291,4 @@ helm install blacklake ./helm/blacklake -f helm/blacklake/values.yaml
 
 - **Documentation**: [Documentation Home](index.md)
 - **Issues**: [GitHub Issues](https://github.com/sempervent/s3-rust-data-portal/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/sempervent/s3-rust-data-portal/discussions)
+- **Discussions**: GitHub Discussions are not enabled on this repository. Use [GitHub Issues](https://github.com/sempervent/s3-rust-data-portal/issues) instead.

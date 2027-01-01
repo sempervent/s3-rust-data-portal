@@ -1,20 +1,22 @@
 # BlackLake Operations Guide
 
-This document provides comprehensive operations procedures for the BlackLake data platform.
+This document records intended operations procedures. Committed `blacklake-api` currently does not compile. Health checks below require a working isolated stack. They are not evidence that the committed API currently runs.
 
 ## Operations Procedures
 
 ### Health Monitoring
 
+These checks are intended only when a working isolated stack is running.
+
 ```bash
-# Check all services
-curl http://localhost:8080/health
+# Intended liveness check, only when a working isolated stack is running
+curl http://localhost:8080/live
 
 # Check database
-curl http://localhost:8080/health/db
+curl http://localhost:8080/ready
 
 # Check storage
-curl http://localhost:8080/health/storage
+curl http://localhost:8080/ready
 ```
 
 ### Backup and Recovery
@@ -38,5 +40,5 @@ docker-compose exec -T db psql -U blacklake blacklake < backup.sql
 ## Support
 
 - **Documentation**: [Documentation Home](index.md)
-- **Issues**: [GitHub Issues](https://github.com/your-org/blacklake/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/your-org/blacklake/discussions)
+- **Issues**: [GitHub Issues](https://github.com/sempervent/s3-rust-data-portal/issues)
+- **Discussions**: GitHub Discussions are not enabled on this repository. Use [GitHub Issues](https://github.com/sempervent/s3-rust-data-portal/issues) instead.

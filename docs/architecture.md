@@ -133,6 +133,8 @@ The API server is the heart of BlackLake, built with Rust for performance and sa
 
 ## Data Flow
 
+The diagrams below use the committed Axum routes in `crates/api/src/main.rs` (`/v1/...`). Older drafts used `/api/v1/...`. Those older paths are not the current contract. HTTP examples still need a working isolated stack. Committed `blacklake-api` currently does not compile.
+
 ### File Upload Flow
 
 ```mermaid
@@ -147,7 +149,7 @@ sequenceDiagram
     participant SOLR as Solr Index
 
     U->>UI: Upload file
-    UI->>API: POST /api/v1/repos/{id}/files
+    UI->>API: POST /v1/repos/{repo}/upload-init
     
     API->>AUTH: Validate JWT token
     AUTH-->>API: Token valid
@@ -155,16 +157,18 @@ sequenceDiagram
     API->>DB: Check repository permissions
     DB-->>API: Permission granted
     
-    API->>S3: Upload file to storage
-    S3-->>API: File uploaded successfully
+    API-->>UI: upload_url and sha256
+    UI->>S3: PUT file bytes to upload_url
+    S3-->>UI: File stored
     
+    UI->>API: POST /v1/repos/{repo}/commit
     API->>DB: Create entry record
     DB-->>API: Entry created
     
     API->>JOB: Queue metadata extraction job
     JOB-->>API: Job queued
     
-    API-->>UI: Upload successful
+    API-->>UI: Commit successful
     UI-->>U: File uploaded
     
     Note over JOB,SOLR: Background processing
@@ -197,7 +201,7 @@ sequenceDiagram
     participant DB as Database
 
     U->>UI: Enter search query
-    UI->>API: GET /api/v1/search?q={query}
+    UI->>API: GET /v1/repos/{repo}/search?query={query}
     
     API->>AUTH: Validate JWT token
     AUTH-->>API: Token valid
