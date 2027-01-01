@@ -97,7 +97,7 @@ TOKEN=$(curl -s -X POST http://localhost:8081/realms/blacklake/protocol/openid-c
   -d "username=admin&password=admin&grant_type=password&client_id=blacklake" | jq -r .access_token)
 
 # Test authenticated request
-curl -H "Authorization: Bearer $TOKEN" http://localhost:8080/api/v1/repos
+curl -H "Authorization: Bearer $TOKEN" http://localhost:8080/v1/repos
 ```
 
 ## Additional Resources

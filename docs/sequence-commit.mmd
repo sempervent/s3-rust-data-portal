@@ -10,7 +10,7 @@ sequenceDiagram
     participant WEBHOOK as Webhook Service
 
     U->>CLI: blacklake commit -m "Add new model"
-    CLI->>API: POST /api/v1/repos/{id}/commits
+    CLI->>API: POST /v1/repos/{repo}/commit
     
     API->>AUTH: Validate API key
     AUTH-->>API: Key valid

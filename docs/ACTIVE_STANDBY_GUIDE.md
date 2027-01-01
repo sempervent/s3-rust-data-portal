@@ -336,9 +336,9 @@ curl -f http://active_api:8080/health/redis
 
 ```bash
 # Test basic API operations
-curl -X GET http://active_api:8080/api/v1/repos
-curl -X POST http://active_api:8080/api/v1/repos -d '{"name":"test"}'
-curl -X GET http://active_api:8080/api/v1/repos/test
+curl -X GET http://active_api:8080/v1/repos
+curl -X POST http://active_api:8080/v1/repos -H "Content-Type: application/json" -d '{"name":"test"}'
+curl -X GET http://active_api:8080/v1/repos/test/tree/main
 ```
 
 ## Monitoring and Alerting

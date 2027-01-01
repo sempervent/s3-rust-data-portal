@@ -23,7 +23,7 @@ Start with **[Upload workflow](upload.md)** — isolated local Compose, `blackla
 - **[Getting started](getting-started.md)** — clone, build `blacklake`, and run a local stack.
 - **[CLI](cli.md)** — `blacklake` commands from `crates/cli` (`cargo build -p blacklake-cli`).
 - **[Architecture](architecture.md)** — API, storage, jobs.
-- **[Project status](PROJECT_STATUS.md)** — implementation notes and changelog pointers (not a marketing readiness claim).
+- **[Project status](PROJECT_STATUS.md)** — current limitations. Historical week-by-week notes are in the [Changelog](CHANGELOG.md).
 
 ## Deployment boundaries
 

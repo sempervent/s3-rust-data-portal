@@ -180,8 +180,8 @@ just cli-run "search test-repo --q test"
 ```bash
 # Test API endpoints
 curl -X GET http://localhost:8080/v1/repos
-curl -X GET http://localhost:8080/v1/repos/test-repo
 curl -X GET http://localhost:8080/v1/repos/test-repo/tree/main
+curl -X GET "http://localhost:8080/v1/repos/test-repo/search?query=test&limit=10"
 ```
 
 ## 🐛 Troubleshooting

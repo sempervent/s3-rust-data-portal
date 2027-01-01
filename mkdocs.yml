@@ -139,8 +139,6 @@ nav:
     - MIGRATION_SETUP.md
   - Architecture & Design:
     - architecture.md
-    - PROJECT_STATUS.md
-    - IMPLEMENTATION_SUMMARY.md
   - Operations:
     - DEPLOYMENT.md
     - OPERATIONS.md
@@ -159,6 +157,8 @@ nav:
     - FAST_SETUP.md
   - Development:
     - TODO.md
+    - Project status: PROJECT_STATUS.md
+    - Implementation summary (historical): IMPLEMENTATION_SUMMARY.md
     - CHANGELOG.md
     - cli.md
 

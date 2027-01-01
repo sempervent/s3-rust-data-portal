@@ -8,7 +8,7 @@ sequenceDiagram
     participant DB as Database
 
     U->>UI: Enter search query
-    UI->>API: GET /api/v1/search?q={query}
+    UI->>API: GET /v1/repos/{repo}/search?query={query}
     
     API->>AUTH: Validate JWT token
     AUTH-->>API: Token valid
@@ -36,7 +36,7 @@ sequenceDiagram
     
     Note over U,DB: Faceted search
     U->>UI: Apply filters
-    UI->>API: GET /api/v1/search?q={query}&facet={filter}
+    UI->>API: GET /v1/repos/{repo}/search?query={query}&file_type={filter}
     
     API->>CACHE: Check cache for filtered query
     alt Cache hit
