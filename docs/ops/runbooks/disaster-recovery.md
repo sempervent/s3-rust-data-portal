@@ -1,7 +1,7 @@
 # Disaster Recovery Runbook
 
 ## Overview
-This runbook provides procedures for disaster recovery scenarios.
+This runbook records intended disaster recovery procedures. Health checks assume a working isolated stack. Committed `blacklake-api` currently does not compile. Starting the committed API currently fails.
 
 ## Recovery Procedures
 

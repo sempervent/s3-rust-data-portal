@@ -7,13 +7,13 @@ GitHub Pages hosts this documentation only. Upload, search, and retrieve need a 
 ## How to use this site
 
 1. Confirm this repository is `sempervent/s3-rust-data-portal`, not [Python Blacklake](https://sempervent.github.io/blacklake/).
-2. Follow [Getting started](getting-started.md) to clone, build `blacklake`, and start an isolated Compose stack.
+2. Follow [Getting started](getting-started.md) to clone and build `blacklake`. Starting the committed API currently fails because `blacklake-api` does not compile.
 3. Use [Upload workflow](upload.md) for the current `put` / `get` / `init` CLI shape.
 4. Confirm every flag with `blacklake --help` on your build. CLI help wins when a page disagrees.
 
 ## Task pages
 
-- **[Getting started](getting-started.md)** — clone, build the CLI, start local services.
+- **[Getting started](getting-started.md)** — clone and build the CLI. Starting the committed API currently fails.
 - **[Upload workflow](upload.md)** — upload and retrieve one artifact with `blacklake put` and `blacklake get`.
 - **[CLI reference](cli.md)** — current `blacklake` commands.
 - **[Search](SEARCH.md)** — `blacklake search <REPO> --q`.
@@ -69,9 +69,10 @@ Solr search also registers `GET /v1/search`. The CLI search command calls `GET /
 
 ## Health
 
-The API process registers `GET /live` and `GET /ready`.
+The API process registers `GET /live` and `GET /ready`. These curls are intended checks only when a working isolated stack is running. Committed `blacklake-api` currently does not compile, so they are not current verification of a working committed stack.
 
 ```bash
+# Intended checks, only when a working isolated stack is running
 curl -sf http://localhost:8080/live
 curl -sf http://localhost:8080/ready
 ```

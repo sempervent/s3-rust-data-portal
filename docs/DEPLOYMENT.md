@@ -1,26 +1,26 @@
 # BlackLake Deployment Guide
 
-This document provides comprehensive deployment instructions for the BlackLake data platform.
+This document records intended deployment instructions. Committed `blacklake-api` currently does not compile, so API image builds and stacks that start the committed API currently fail. These files are not a production deployment record. See [Project status](PROJECT_STATUS.md).
 
 ## Production Deployment
 
 ### Docker Compose
 
 ```bash
-# Production deployment
+# Intended production deployment. Currently fails because committed `blacklake-api` does not compile.
 docker-compose -f docker-compose.prod.yml up -d
 
-# With custom configuration
+# Intended custom configuration. Same current compile limitation.
 BLACKLAKE_DOMAIN=blacklake.example.com docker-compose -f docker-compose.prod.yml up -d
 ```
 
 ### Kubernetes
 
 ```bash
-# Deploy to Kubernetes
+# Intended Kubernetes apply. This is a deployment artifact, not evidence that the committed API currently builds.
 kubectl apply -f k8s/
 
-# With Helm
+# Intended Helm install. Same current compile limitation for the API image.
 helm install blacklake ./helm/blacklake -f helm/blacklake/values.yaml
 ```
 

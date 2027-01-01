@@ -4,6 +4,8 @@
 
 BlackLake implements secure server-side sessions using `tower-sessions` with Redis as the backing store. This provides a seamless web experience while maintaining security best practices.
 
+HTTP examples on this page describe intended routes. They need a working isolated stack. Committed `blacklake-api` currently does not compile, so they are not proof that the committed API currently runs.
+
 ## Architecture
 
 ### Session Storage
@@ -214,7 +216,7 @@ const logout = async () => {
 # CLI continues to use OIDC bearer tokens
 export BLACKLAKE_TOKEN="eyJhbGciOiJSUzI1NiIs..."
 
-# API requests with bearer token
+# Intended API request, only when a working isolated stack is running
 curl -H "Authorization: Bearer $BLACKLAKE_TOKEN" \
      http://localhost:8080/v1/repos
 ```
@@ -235,10 +237,10 @@ curl -H "Authorization: Bearer $BLACKLAKE_TOKEN" \
 # Check Redis connectivity
 redis-cli -u $REDIS_URL ping
 
-# Check session store
+# Intended session-store check, only when a working isolated stack is running
 curl http://localhost:8080/v1/health/sessions
 
-# Monitor session metrics
+# Intended session metrics check, only when a working isolated stack is running
 curl http://localhost:8080/metrics | grep session
 ```
 

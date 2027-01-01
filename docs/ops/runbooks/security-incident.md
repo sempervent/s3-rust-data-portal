@@ -1,7 +1,7 @@
 # Security Incident Response Runbook
 
 ## Overview
-This runbook provides procedures for responding to security incidents.
+This runbook records intended security incident procedures. Health checks assume a working isolated stack. Committed `blacklake-api` currently does not compile.
 
 ## Incident Classification
 

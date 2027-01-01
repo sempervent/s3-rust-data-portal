@@ -2,7 +2,7 @@
 
 ## Overview
 
-This guide provides comprehensive instructions for setting up and managing active-standby configurations for BlackLake API with database replication, including failover procedures and promotion protocols.
+This guide records intended active-standby setup for the BlackLake API. Committed `blacklake-api` currently does not compile, so starting the committed API currently fails. Health checks assume a working isolated stack. See [Project status](PROJECT_STATUS.md).
 
 ## Architecture
 

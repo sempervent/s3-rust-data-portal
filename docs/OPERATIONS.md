@@ -1,13 +1,15 @@
 # BlackLake Operations Guide
 
-This document provides comprehensive operations procedures for the BlackLake data platform.
+This document records intended operations procedures. Committed `blacklake-api` currently does not compile. Health checks below require a working isolated stack. They are not evidence that the committed API currently runs.
 
 ## Operations Procedures
 
 ### Health Monitoring
 
+These checks are intended only when a working isolated stack is running.
+
 ```bash
-# Check all services
+# Intended liveness check, only when a working isolated stack is running
 curl http://localhost:8080/live
 
 # Check database

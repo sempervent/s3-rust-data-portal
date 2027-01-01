@@ -31,7 +31,7 @@ The workspace includes these crates:
 Published documentation is on the [docs site](https://sempervent.github.io/s3-rust-data-portal/). Source pages live in [`docs/`](docs/):
 
 - **[Project status](docs/PROJECT_STATUS.md)** - Current limitations. Not a readiness claim.
-- **[Getting started](docs/getting-started.md)** - Clone, build `blacklake`, and start a local stack
+- **[Getting started](docs/getting-started.md)** - Clone and build `blacklake`. Committed `blacklake-api` currently does not compile, so starting the committed local API currently fails.
 - **[Upload workflow](docs/upload.md)** - Upload and retrieve with `blacklake put` and `blacklake get`
 - **[CLI reference](docs/cli.md)** - Current `blacklake` commands
 - **[Documentation index](docs/documentation.md)** - Site map for the published docs
@@ -120,22 +120,27 @@ cp env.example .env
 
 ### 2. Start Infrastructure
 
+The current justfile does not define an `up` recipe. On this host, `just up` currently fails to parse because the justfile uses an unknown setting `DATABASE_URL`. Committed `blacklake-api` currently does not compile, so Compose services that build the API currently fail.
+
 ```bash
-# Start Postgres, MinIO, and Keycloak
+# Intended: start Postgres, MinIO, and Keycloak
 docker compose up -d --wait
 
-# Or using just
+# Intended just recipe. There is no `up` recipe. Currently fails to parse.
 just up
 ```
 
 ## 🚀 Fast Setup Guide
 
+These Fast Setup commands are intended setup notes. They are not a current one-command success path. This host's `just setup-all` currently fails to parse (`unknown setting DATABASE_URL`). API image builds currently fail because committed `blacklake-api` does not compile. First-path CLI build: `cargo build -p blacklake-cli`.
+
 ### ⚡ **One-Command Setup**
 ```bash
-# Complete setup: build all images and start development stack
+# Intended complete setup: build all images and start development stack.
+# Currently does not succeed as a committed one-command setup: API image build currently fails because committed `blacklake-api` does not compile.
 ./quick-setup.sh
 
-# Or using just (if available)
+# Intended just recipe. Currently fails to parse (`unknown setting DATABASE_URL`).
 just setup-all
 ```
 
@@ -157,8 +162,10 @@ just setup-all
 ```
 
 #### **Using Docker Buildx Bake (DRY Approach)**
+Bake groups that compile `blacklake-api` currently fail because committed `blacklake-api` does not compile.
+
 ```bash
-# Build all images locally with caching
+# Intended: build all images locally with caching. API targets currently fail.
 docker buildx bake --set *.output=type=docker local
 
 # Build specific groups
@@ -171,20 +178,22 @@ docker buildx bake --set *.output=type=docker --parallel all
 ```
 
 #### **Using Just Commands**
+These are intended just recipes. This host's `just` currently fails to parse the justfile (`unknown setting DATABASE_URL`).
+
 ```bash
-# Complete setup
+# Intended complete setup. Currently fails to parse.
 just setup-all
 
-# Quick development
+# Intended quick development. Currently fails to parse.
 just setup-dev
 
-# Production setup
+# Intended production setup. Currently fails to parse.
 just setup-prod
 
-# Build all images
+# Intended: build all images. Currently fails to parse.
 just build-all
 
-# Build core services
+# Intended: build core services. Currently fails to parse.
 just build-core
 ```
 
@@ -204,20 +213,20 @@ The `docker-bake.hcl` defines optimized build groups:
 
 #### **First Time Setup**
 ```bash
-# Option 1: One command (easiest)
+# Intended option 1: one command. Currently does not succeed as committed one-command setup.
 ./quick-setup.sh
 
-# Option 2: Optimized build (fastest)
+# Intended option 2: optimized build
 ./build-optimized.sh dev
 
-# Option 3: Manual (most control)
+# Intended option 3: manual. API image currently fails to build.
 docker buildx bake --set *.output=type=docker local
 docker compose --profile dev up -d --wait
 ```
 
 #### **Daily Development**
 ```bash
-# Quick start
+# Intended quick start. Currently fails to parse.
 just setup-dev
 
 # With specific features
@@ -226,15 +235,17 @@ docker compose --profile dev --profile search-os up -d
 
 #### **Production Deployment**
 ```bash
-# Build production images
+# Intended: build production images
 ./build-optimized.sh prod
 
-# Or using just
+# Intended just recipe. Currently fails to parse.
 just setup-prod
 ```
 
 ### 🌐 **Access Points After Setup**
-- **API**: http://localhost:8080
+These are intended URLs when a working isolated stack exists. They are not the current result of setup. Committed `blacklake-api` currently does not compile, and this host's `just` currently fails to parse the justfile.
+
+- **API** (intended, when a working isolated stack is running): http://localhost:8080
 - **UI**: http://localhost:8080 (served by gateway)
 - **Grafana**: http://localhost:3000 (admin/admin)
 - **Solr**: http://localhost:8983
@@ -246,14 +257,14 @@ See [FAST_SETUP.md](FAST_SETUP.md) for comprehensive build strategies and optimi
 
 ## Container, Compose, and monitoring commands
 
-The repository includes Docker Bake files, Compose profiles, and K6 scripts. The commands below show how those files are invoked. They are not a production deployment record. GitHub Pages carries documentation only.
+The repository includes Docker Bake files, Compose profiles, and K6 scripts. The commands below show how those files are invoked. They are not a production deployment record. GitHub Pages carries documentation only. API image builds currently fail because committed `blacklake-api` does not compile.
 
 ### Multi-Architecture Support
 
-Build and deploy on both AMD64 and ARM64 platforms:
+These bake commands are intended. API targets currently fail because committed `blacklake-api` does not compile.
 
 ```bash
-# Build multi-arch images
+# Intended: build multi-arch images. API targets currently fail.
 docker buildx bake all
 
 # Build and push to registry
@@ -265,10 +276,10 @@ docker buildx bake api ui
 
 ### Docker Compose Profiles
 
-Use different profiles for different environments:
+These Compose profiles are intended. Starting the committed API currently fails because `blacklake-api` does not compile.
 
 ```bash
-# Development (default)
+# Intended development profile. API currently fails to build.
 docker compose --profile dev up -d
 
 # Production with monitoring
@@ -286,10 +297,10 @@ docker compose --profile dev --profile ml up -d
 
 ### Performance Testing
 
-Run comprehensive performance tests with K6:
+These are intended K6 just recipes. This host's `just` currently fails to parse the justfile.
 
 ```bash
-# Load testing
+# Intended load testing. Currently fails to parse.
 just k6-load
 
 # Stress testing
@@ -313,24 +324,26 @@ Access monitoring dashboards:
 
 ### Operations
 
+These are intended just recipes. This host's `just` currently fails to parse the justfile.
+
 ```bash
-# View logs
+# Intended: view logs. Currently fails to parse.
 just logs
 
-# Backup database
+# Intended: backup database. Currently fails to parse.
 just backup
 
-# Security scan
+# Intended: security scan. Currently fails to parse.
 just scan
 
-# Clean up
+# Intended: clean up. Currently fails to parse.
 just clean
 ```
 
 ### 3. Run Database Migrations
 
 ```bash
-# Run migrations
+# Intended just recipe. Currently fails to parse (`unknown setting DATABASE_URL`).
 just migrate
 
 # Or manually
@@ -612,7 +625,7 @@ Currently uses mock authentication. In production, integrate with:
 2. Create a feature branch
 3. Make your changes
 4. Add tests
-5. Run `just test` and `just clippy`
+5. Intended checks: `just test` and `just clippy` currently fail to parse on this host.
 6. Submit a pull request
 
 ## License
@@ -911,7 +924,7 @@ See [TODO.md](TODO.md) for remaining notes and later ideas. Current status is on
 2. Create a feature branch
 3. Make your changes
 4. Add tests
-5. Run `just test` and `just clippy`
+5. Intended checks: `just test` and `just clippy` currently fail to parse on this host.
 6. Submit a pull request
 
 ## License

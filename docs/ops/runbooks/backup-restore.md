@@ -1,7 +1,7 @@
 # Backup and Restore Runbook
 
 ## Overview
-This runbook provides step-by-step procedures for backing up and restoring BlackLake data.
+This runbook records intended backup and restore procedures. Health checks assume a working isolated stack. Committed `blacklake-api` currently does not compile.
 
 ## Backup Procedures
 

@@ -1,12 +1,15 @@
 # Local Testing Guide
 
-This guide provides comprehensive instructions for setting up and testing the BlackLake project locally using Docker and optimized Rust builds.
+This page records intended local Docker and Rust setup steps. It is not evidence that the committed stack currently starts.
+
+Committed `blacklake-api` currently does not compile. Compose `api` currently fails to build. This host's `just setup-all`, `just dev`, `just migrate`, and `just --list` currently fail to parse because the justfile uses an unknown setting `DATABASE_URL`. First-path readers should build the CLI: `cargo build -p blacklake-cli`. See [Getting started](getting-started.md) and [Project status](PROJECT_STATUS.md).
 
 ## 🚀 Quick Start
 
 ### One-Command Setup
 ```bash
-# Complete setup in one command
+# Intended complete setup in one command.
+# Currently fails to parse: this host's `just setup-all` exits with `unknown setting DATABASE_URL`.
 just setup-all && just dev && just migrate
 ```
 
@@ -35,12 +38,14 @@ docker compose --version
 
 ## 🏗️ Building Services
 
+Compose and bake targets that compile `blacklake-api` currently fail because committed `blacklake-api` does not compile. CLI image builds are a separate target from the API image.
+
 ### Build All Services (Optimized)
 ```bash
-# Build all services with cargo-chef optimization
+# Intended bake of all services. API targets currently fail because committed `blacklake-api` does not compile.
 docker buildx bake all
 
-# Or build individual services
+# Intended individual targets. `api-local` currently fails for the same compile limitation.
 docker buildx bake api-local
 docker buildx bake cli-local
 docker buildx bake ui-local
@@ -60,33 +65,36 @@ docker buildx build --platform linux/amd64 -f Dockerfile.cli -t blacklake-cli:am
 
 ### Start All Services
 ```bash
-# Start all services with migrations
+# Intended: start all services with migrations.
+# Currently fails to parse: this host's `just dev` exits with `unknown setting DATABASE_URL`.
 just dev
 
-# Or manually with docker-compose
+# Intended manual Compose start. API currently fails to build because committed `blacklake-api` does not compile.
 docker compose --profile dev up -d --wait
 ```
 
 ### Run Database Migrations
 ```bash
-# Run database migrations
+# Intended just recipe. Currently fails to parse (`unknown setting DATABASE_URL`).
 just migrate
 
-# Or manually
+# Manual migration step
 docker compose run --rm migrations
 ```
 
 ## 🧪 Testing CLI Functionality
 
+Host CLI `cargo build -p blacklake-cli` currently succeeds. The just recipes below currently fail to parse.
+
 ### Test CLI Commands
 ```bash
-# Open CLI shell
+# Intended: open CLI shell. Currently fails to parse.
 just cli-shell
 # Inside container: blacklake --help
 # Inside container: blacklake init --help
 # Inside container: blacklake put --help
 
-# Run specific CLI commands
+# Intended CLI commands. Currently fail to parse.
 just cli-run "init --help"
 just cli-run "put --help"
 ```
@@ -102,15 +110,18 @@ just cli-run "put --help"
 
 ## 🌐 Accessing Services
 
+These are intended URLs and checks when a working isolated stack exists. They are not current results of setup. Committed `blacklake-api` currently does not compile.
+
 ### Service URLs
-- **API**: http://localhost:8080
+- **API** (intended, when a working isolated stack is running): http://localhost:8080
 - **UI**: http://localhost:3000
 - **MinIO**: http://localhost:9001
 - **PostgreSQL**: localhost:5432
 
 ### Service Health Checks
 ```bash
-# Check API health
+# Intended API liveness check, only when a working isolated stack is running.
+# This is not current verification that the committed API is up.
 curl http://localhost:8080/live
 
 # Check UI
@@ -122,9 +133,11 @@ curl http://localhost:9001/minio/health/live
 
 ## 🔧 Development Commands
 
+This host's `just` currently fails to parse the justfile. The recipes below are intended development commands.
+
 ### View Logs
 ```bash
-# View all logs
+# Intended: view all logs. Currently fails to parse.
 just logs
 
 # View specific service logs
@@ -135,7 +148,7 @@ docker compose logs db
 
 ### Stop Services
 ```bash
-# Stop all services
+# Intended just recipe. Currently fails to parse.
 just stop
 
 # Or manually
@@ -144,7 +157,7 @@ docker compose down
 
 ### Clean Up
 ```bash
-# Clean up containers and volumes
+# Intended just recipe. Currently fails to parse.
 just clean
 
 # Or manually
@@ -154,31 +167,35 @@ docker system prune -f
 
 ### Rebuild Services
 ```bash
-# Rebuild specific service
+# Intended rebuild. `api-local` currently fails because committed `blacklake-api` does not compile.
 docker buildx bake api-local --no-cache
 docker buildx bake cli-local --no-cache
 
-# Rebuild all services
+# Intended rebuild of all services. API targets currently fail for the same compile limitation.
 docker buildx bake all --no-cache
 ```
 
 ## 🧪 Testing Workflows
 
 ### Test Complete CLI Workflow
+These `just cli-run` recipes currently fail to parse. Host dry-run init currently succeeds after `cargo build -p blacklake-cli`.
+
 ```bash
-# 1. Initialize a directory
+# 1. Intended: initialize a directory. Currently fails to parse.
 just cli-run "init ./test-data --recursive --dry-run"
 
-# 2. Upload files
+# 2. Intended upload. Currently fails to parse. Upload also needs a working isolated stack.
 just cli-run "put test-repo main ./test-data/sample.bin --path artifacts/sample.bin --non-interactive"
 
-# 3. Search for files
+# 3. Intended search. Currently fails to parse.
 just cli-run "search test-repo --q test"
 ```
 
 ### Test API Endpoints
+These HTTP examples describe route shape. They require a working isolated stack. They are not proof that the committed API currently runs.
+
 ```bash
-# Test API endpoints
+# Intended API route examples, only when a working isolated stack is running
 curl -X GET http://localhost:8080/v1/repos
 curl -X GET http://localhost:8080/v1/repos/test-repo/tree/main
 curl -X GET "http://localhost:8080/v1/repos/test-repo/search?query=test&limit=10"
@@ -246,26 +263,26 @@ docker compose exec cli bash
 
 ### Daily Development
 ```bash
-# Start development environment
+# Intended: start development environment. Currently fails to parse.
 just dev
 
 # Make code changes
 # ... edit code ...
 
-# Rebuild affected services
+# Rebuild affected services. `api-local` currently fails because committed `blacklake-api` does not compile.
 docker buildx bake api-local
 docker buildx bake cli-local
 
-# Test changes
+# Intended: test changes. Currently fails to parse.
 just cli-run "init --help"
 ```
 
 ### Testing Changes
 ```bash
-# Run tests
+# Intended: run tests. Currently fails to parse.
 just test
 
-# Run specific test
+# Intended specific test. Currently fails to parse.
 just cli-run "init ./test-data --dry-run"
 ```
 
@@ -278,7 +295,7 @@ just cli-run "init ./test-data --dry-run"
 
 ### Useful Commands
 ```bash
-# Show all available just commands
+# Intended: show all available just commands. Currently fails to parse (`unknown setting DATABASE_URL`).
 just --list
 
 # Show Docker Compose services
@@ -290,10 +307,10 @@ docker buildx bake --print
 
 ## 🎯 Next Steps
 
-1. **Test CLI functionality** with the provided test scripts
-2. **Explore the API** using the service URLs
-3. **Run migrations** to set up the database schema
-4. **Test the complete workflow** from init to upload
+1. **Build the CLI** with `cargo build -p blacklake-cli`
+2. **Dry-run init** with `blacklake init ./my-project --recursive --dry-run`
+3. **API, just, and Compose `api` steps** remain intended. This host's `just` currently fails to parse. Committed `blacklake-api` currently does not compile.
+4. **HTTP and upload examples** need a working isolated stack. They are not current proof that the committed stack is running.
 
 For more detailed information, see the main [documentation.md](documentation.md) and [IMPLEMENTATION_SUMMARY.md](IMPLEMENTATION_SUMMARY.md).
 

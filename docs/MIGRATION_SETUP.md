@@ -1,6 +1,6 @@
 # BlackLake Migration and CLI Setup
 
-This document explains how to handle database migrations and use the BlackLake CLI in the Docker Compose setup.
+This document records intended migration and Compose CLI steps. Committed `blacklake-api` currently does not compile, so Compose stacks that start the API currently fail to build that service. First-path CLI build: `cargo build -p blacklake-cli`. See [Getting started](getting-started.md) and [Project status](PROJECT_STATUS.md).
 
 ## 🗄️ Database Migrations
 
@@ -27,13 +27,13 @@ All migration files are located in the `migrations/` directory:
 ### Running Migrations
 
 #### Option 1: Automatic (Recommended)
-Migrations run automatically when you start the services:
+These commands are intended to start services so migrations can run. Starting the committed API currently fails because `blacklake-api` does not compile.
 
 ```bash
-# Start all services (migrations run first)
+# Intended: start all services (migrations run first). API currently fails to build.
 docker-compose up -d
 
-# Start with specific profiles
+# Intended: start with specific profiles. API currently fails to build.
 docker-compose --profile dev up -d
 ```
 
@@ -118,7 +118,7 @@ The CLI service mounts:
 
 ### 1. Start the Full Stack
 ```bash
-# Start all services with migrations
+# Intended: start all services with migrations. API currently fails to build because committed `blacklake-api` does not compile.
 docker-compose up -d
 
 # Check migration status

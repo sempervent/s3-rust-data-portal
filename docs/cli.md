@@ -13,7 +13,7 @@ Global options:
 blacklake [--api-url http://localhost:8080] [--token TOKEN] [-v] <COMMAND>
 ```
 
-Upload and download require a running API. The default `--api-url` is `http://localhost:8080`. Pass `--token` with a JWT the API accepts.
+Upload and download require a running API. The default `--api-url` is `http://localhost:8080`. Pass `--token` with a JWT the API accepts. Committed `blacklake-api` currently does not compile, so this checkout does not currently start that API.
 
 ## Upload and retrieve
 
@@ -104,7 +104,7 @@ The current binary has no `upload`, `download`, `auth login`, `hooks`, or `expor
 
 ## Health of a local API
 
-The API process registers `GET /live` and `GET /ready`. Compose healthchecks that call `GET /health` do not match those routes.
+The API process registers `GET /live` and `GET /ready`. Compose healthchecks that call `GET /health` do not match those routes. Those endpoints are intended checks only when a working isolated stack is running. Committed `blacklake-api` currently does not compile.
 
 ## Related
 

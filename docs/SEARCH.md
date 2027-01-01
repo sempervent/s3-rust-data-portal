@@ -34,7 +34,7 @@ Filters from `blacklake search --help`:
 - `--fields`
 - `--json`
 
-The CLI calls `GET /v1/repos/<REPO>/search` on the API. Search needs a running API. See [CLI reference](cli.md) and [Getting started](getting-started.md).
+The CLI calls `GET /v1/repos/<REPO>/search` on the API. Search needs a running API. Committed `blacklake-api` currently does not compile, so this checkout does not currently start that API. See [CLI reference](cli.md) and [Getting started](getting-started.md).
 
 ## Commands the current CLI does not provide
 

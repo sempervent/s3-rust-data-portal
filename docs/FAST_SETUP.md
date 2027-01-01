@@ -75,8 +75,10 @@ strip = true
 
 ### **Docker Build Optimizations**
 
+The image build below is an intended API image recipe. It currently fails because committed `blacklake-api` does not compile, matching the Quick Start compile limitation on this page. Compose `api` currently fails to build for the same reason.
+
 ```dockerfile
-# Multi-stage build for smaller images
+# Intended multi-stage API image. Currently fails because committed `blacklake-api` does not compile.
 FROM rust:1.70-slim as builder
 WORKDIR /app
 COPY . .
@@ -123,14 +125,16 @@ just clean-build
 
 ### **Hot Reload Development**
 
+These are intended just recipes. This host's `just` currently fails to parse the justfile (`unknown setting DATABASE_URL`).
+
 ```bash
-# Start with hot reload
+# Intended: start with hot reload. Currently fails to parse.
 just dev
 
-# Watch for changes
+# Intended: watch for changes. Currently fails to parse.
 just watch
 
-# Run specific tests
+# Intended: run specific tests. Currently fail to parse.
 just test-unit
 just test-integration
 ```
@@ -253,10 +257,12 @@ curl -X POST http://localhost:3000/api/dashboards/db \
 
 ## Production Deployment
 
+These commands are intended deployment notes. They currently cannot start the committed API, because `blacklake-api` does not compile.
+
 ### **Docker Compose Production**
 
 ```bash
-# Production deployment
+# Intended production deployment. Currently fails because committed `blacklake-api` does not compile.
 docker-compose -f docker-compose.prod.yml up -d
 
 # With custom configuration

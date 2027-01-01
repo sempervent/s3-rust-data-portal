@@ -20,7 +20,7 @@ Start with **[Upload workflow](upload.md)** — isolated local Compose, `blackla
 
 ## What this site covers
 
-- **[Getting started](getting-started.md)** — clone, build `blacklake`, and run a local stack.
+- **[Getting started](getting-started.md)** — clone and build `blacklake`. Committed `blacklake-api` currently does not compile, so starting the committed local API currently fails.
 - **[CLI](cli.md)** — `blacklake` commands from `crates/cli` (`cargo build -p blacklake-cli`).
 - **[Architecture](architecture.md)** — API, storage, jobs.
 - **[Project status](PROJECT_STATUS.md)** — current limitations. Historical week-by-week notes are in the [Changelog](CHANGELOG.md).

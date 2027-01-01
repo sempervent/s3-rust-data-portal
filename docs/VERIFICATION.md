@@ -1,6 +1,6 @@
 # BlackLake Verification Guide
 
-This document provides comprehensive verification procedures for all BlackLake systems and components.
+This document records intended verification procedures. Committed `blacklake-api` currently does not compile. The `curl` checks below are intended only when a working isolated stack is running. They are not current verification of a working committed stack. See [Project status](PROJECT_STATUS.md).
 
 ## System Verification Checklist
 
@@ -71,8 +71,10 @@ This document provides comprehensive verification procedures for all BlackLake s
 
 ### **1. System Health Checks**
 
+These checks require a working isolated stack. Committed `blacklake-api` currently does not compile.
+
 ```bash
-# Check all services
+# Intended liveness check, only when a working isolated stack is running
 curl http://localhost:8080/live
 
 # Check database

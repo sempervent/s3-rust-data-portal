@@ -1,6 +1,8 @@
 # BlackLake Quick Start Guide
 
-This guide will get you up and running with BlackLake using a simplified approach.
+This page records intended local setup steps. It does not currently get a committed checkout up and running.
+
+Committed `blacklake-api` currently does not compile. Compose `api` currently fails to build. This host's `just --list`, `just bake`, `just setup-step-by-step`, `just setup-all`, and `just migrate` currently fail to parse because the justfile uses an unknown setting `DATABASE_URL`. First-path readers should build the CLI: `cargo build -p blacklake-cli`. See [Getting started](getting-started.md) and [Project status](PROJECT_STATUS.md).
 
 ## 🚀 Step-by-Step Setup
 
@@ -13,13 +15,16 @@ brew install just
 
 ### 2. Build All Services
 ```bash
-# Build all Docker images first
+# Intended: build all Docker images first.
+# Currently fails to parse: this host's `just bake` exits with `unknown setting DATABASE_URL`.
+# Compose `api` currently fails to build because committed `blacklake-api` does not compile.
 just bake
 ```
 
 ### 3. Start Everything (Simplified)
 ```bash
-# Start all services at once (simplified approach)
+# Intended: start all services at once.
+# Currently fails to parse: this host's `just setup-step-by-step` exits with `unknown setting DATABASE_URL`.
 just setup-step-by-step
 ```
 
@@ -29,46 +34,52 @@ just setup-step-by-step
 docker compose -f docker-compose.simple.yml up -d db minio redis keycloak solr
 
 # Step 2: Run migrations
+# Intended just recipe. Currently fails to parse (`unknown setting DATABASE_URL`).
 just migrate
 
 # Step 3: Start API and UI
+# Intended Compose start. Currently fails: committed `blacklake-api` does not compile, so the API image does not build.
 docker compose -f docker-compose.simple.yml up -d api ui
 ```
 
-### 5. Verify Everything is Working
+### 5. Intended checks when a working isolated stack is running
+These checks assume a running local API. They are not current verification that the committed stack is up. Committed `blacklake-api` currently does not compile.
+
 ```bash
-# Check all services
+# Check Compose service status
 docker compose -f docker-compose.simple.yml ps
 
-# Test API
+# Intended API liveness check, only when a working isolated stack is running
 curl http://localhost:8080/live
 
-# Test UI
+# Intended UI check, only when the UI is running
 open http://localhost:5173
 
-# Test MinIO
+# Intended MinIO check
 open http://localhost:9001
 ```
 
 ## 🔧 Alternative: One-Command Setup
 
-If you want to start everything at once (after building):
+These are intended just recipes after a successful image build. This host's `just` currently fails to parse the justfile. Compose `api` currently fails to build because committed `blacklake-api` does not compile.
 
 ```bash
-# Build first
+# Intended: build first. Currently fails to parse.
 just bake
 
-# Start everything
+# Intended: start everything. Currently fails to parse.
 just dev
 
-# Run migrations
+# Intended: run migrations. Currently fails to parse.
 just migrate
 ```
 
 ## 🧪 Test CLI Functionality
 
+The host CLI build `cargo build -p blacklake-cli` currently succeeds. The container recipes below are intended just commands. This host's `just` currently fails to parse the justfile.
+
 ```bash
-# Test CLI commands
+# Intended: CLI shell in Compose. Currently fails to parse.
 just cli-shell
 # Inside container: blacklake --help
 # Inside container: blacklake init --help
@@ -76,6 +87,8 @@ just cli-shell
 ```
 
 ## 🌐 Service URLs
+
+These are intended URLs when a working isolated stack exists. They are not current results of setup. Committed `blacklake-api` currently does not compile.
 
 - **API**: http://localhost:8080
 - **UI (Dev)**: http://localhost:5173
@@ -98,6 +111,8 @@ docker compose restart ui-dev
 ```
 
 ### If API doesn't start:
+The Compose `api` image currently fails to build because committed `blacklake-api` does not compile. These commands are intended diagnostics when a working isolated stack exists.
+
 ```bash
 # Check API logs
 docker compose logs api
@@ -126,8 +141,9 @@ The correct startup order is:
 
 ## 🎯 Next Steps
 
-Once everything is running:
-1. **Test the API**: Visit http://localhost:8080/live
-2. **Test the UI**: Visit http://localhost:5173
-3. **Test CLI**: Run `just cli-shell`
-4. **Create your first repository**: Use the CLI to init and upload data
+These next steps apply only when a working isolated stack is running. Committed `blacklake-api` currently does not compile, and this host's `just` currently fails to parse the justfile.
+
+1. **Intended API check**: Visit http://localhost:8080/live only when a working isolated stack is running
+2. **Intended UI check**: Visit http://localhost:5173 only when the UI is running
+3. **CLI**: Build on the host with `cargo build -p blacklake-cli`. Intended container shell: `just cli-shell` currently fails to parse.
+4. **Create your first repository**: Dry-run `blacklake init ./my-project --recursive --dry-run` currently succeeds on the host CLI. Write-mode init currently fails with permission denied. Upload needs a working isolated stack.
