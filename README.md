@@ -899,7 +899,7 @@ See [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md) for the current status page
 
 Historical week-by-week notes are kept in [CHANGELOG.md](CHANGELOG.md) and [docs/CHANGELOG.md](docs/CHANGELOG.md). Those notes are historical. They are not current status.
 
-See [TODO.md](TODO.md) for remaining notes and later ideas.
+See [TODO.md](TODO.md) for remaining notes and later ideas. Current status is on [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md).
 
 ## Documentation
 

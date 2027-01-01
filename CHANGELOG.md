@@ -287,4 +287,4 @@ Current limitations are on [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md). Git
 
 ---
 
-**Note**: This changelog is a historical record. Current status is on [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md). Remaining notes live in [TODO.md](TODO.md).
+**Note**: This changelog is a historical record. Current status is on [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md). Remaining notes and later ideas live in [TODO.md](TODO.md).

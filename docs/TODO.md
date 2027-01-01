@@ -2,7 +2,7 @@
 
 This document tracks future enhancement ideas and potential improvements for the BlackLake data platform.
 
-**Note**: All critical implementation stubs have been completed and moved to [CHANGELOG.md](CHANGELOG.md). This document now focuses on future enhancements and potential improvements.
+**Note**: This document tracks future enhancement ideas. It is not current project status. Current limitations: GitHub Pages hosts documentation only. Committed `blacklake-api` currently does not compile. See [Project status](PROJECT_STATUS.md). Historical week-by-week notes are in [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
