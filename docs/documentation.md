@@ -329,7 +329,7 @@ curl http://localhost:8080/ready
 
 ## License
 
-MIT License - see [LICENSE](https://github.com/NAERM/s3-rust-data-portal/blob/main/LICENSE) file for details.
+MIT License - see [LICENSE](https://github.com/sempervent/s3-rust-data-portal/blob/main/LICENSE) file for details.
 
 ## Support
 

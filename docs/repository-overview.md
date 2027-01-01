@@ -214,7 +214,7 @@ Observed default `.bl/metadata.json` uses the `--namespace` value (`default` unl
 ### 1. Clone and Build
 
 ```bash
-git clone https://github.com/NAERM/s3-rust-data-portal.git
+git clone https://github.com/sempervent/s3-rust-data-portal.git
 cd s3-rust-data-portal
 
 # Build all crates
@@ -348,12 +348,12 @@ curl http://localhost:8080/ready
 
 ## License
 
-MIT License - see [LICENSE](https://github.com/NAERM/s3-rust-data-portal/blob/main/LICENSE) file for details.
+MIT License - see [LICENSE](https://github.com/sempervent/s3-rust-data-portal/blob/main/LICENSE) file for details.
 
 ## Support
 
 - **Documentation**: [Home](index.md)
-- **Issues**: https://github.com/NAERM/s3-rust-data-portal/issues
-- **Discussions**: https://github.com/NAERM/s3-rust-data-portal/discussions
+- **Issues**: https://github.com/sempervent/s3-rust-data-portal/issues
+- **Discussions**: https://github.com/sempervent/s3-rust-data-portal/discussions
 
 

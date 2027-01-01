@@ -107,7 +107,7 @@ markdown_extensions:
   - pymdownx.magiclink:
       normalize_issue_symbols: true
       repo_url_shorthand: true
-      user: NAERM
+      user: sempervent
       repo: s3-rust-data-portal
   - pymdownx.mark
   - pymdownx.smartsymbols
