@@ -47,7 +47,7 @@ Blacklake consists of six main crates:
 
 ## Local Initialization
 
-The `blacklake init` command helps you initialize directories and files as BlackLake artifacts with comprehensive metadata templates.
+The `blacklake init` command initializes a file or directory as a BlackLake artifact. Confirm flags with `blacklake init --help`. The command takes a **path**. It does not take `--name`.
 
 ### Basic Initialization
 
@@ -55,7 +55,7 @@ The `blacklake init` command helps you initialize directories and files as Black
 # Initialize a file or directory
 blacklake init ./my-artifact --dry-run
 
-# Initialize with a specific name
+# Initialize a project directory
 blacklake init ./my-ml-project --dry-run
 
 # Initialize with custom metadata
@@ -74,50 +74,60 @@ blacklake init ./advanced-ml-project --recursive \
 
 ### Initialization Options
 
-The `blacklake init` command supports various options:
-
-```bash
-blacklake init [OPTIONS]
-
-Options:
-  -n, --name <NAME>              Repository name
-  -d, --description <DESCRIPTION> Repository description
-  -a, --author <AUTHOR>          Repository author
-  -l, --license <LICENSE>        Repository license
-  -t, --tags <TAGS>              Comma-separated tags
-  -v, --version <VERSION>        Repository version
-  -f, --force                    Overwrite existing repository
-  -h, --help                     Print help
+```text
+blacklake init [OPTIONS] <PATH>
 ```
+
+Flags from the current `blacklake init --help`:
+
+```text
+      --recursive
+      --max-depth <MAX_DEPTH>
+      --include-hidden
+      --follow-symlinks
+      --namespace <NAMESPACE>
+      --label <LABEL>
+      --meta <META>
+      --class <CLASS>
+      --owner <OWNER>
+      --no-hash
+      --hash <HASH>
+      --set <SET>
+      --overwrite
+      --dry-run
+      --with-authorization
+```
+
+There is no `--name`, `--description`, `--author`, `--license`, `--tags`, `--version`, or `--force` flag. Use `--overwrite` to replace existing metadata files.
 
 ### Generated Structure
 
-After initialization, you'll have:
+A write-mode `blacklake init ./my-project --recursive` creates a `.bl/` directory. It does not create `.blacklake/`.
 
 ```
 my-project/
-├── .blacklake/
-│   ├── config.toml          # Repository configuration
-│   ├── metadata.json       # Repository metadata
-│   └── .gitignore          # BlackLake-specific gitignore
-├── data/                    # Your data files
-├── models/                  # ML models
-├── datasets/               # Training datasets
-└── README.md               # Project documentation
+├── .bl/
+│   ├── config.toml
+│   ├── metadata.json
+│   ├── .gitignore
+│   ├── hooks/
+│   ├── objects/
+│   └── refs/
+└── ... existing project files ...
 ```
 
 ### Configuration File
 
-The `.blacklake/config.toml` file contains:
+Observed default `.bl/config.toml` after `blacklake init ./my-project --recursive`:
 
 ```toml
 [repository]
-name = "my-project"
+name = "default"
 description = "Machine Learning Pipeline"
 author = "Data Science Team"
 license = "MIT"
 version = "1.0.0"
-tags = ["ml", "ai", "pipeline"]
+tags = ["ml,ai,pipeline"]
 
 [storage]
 backend = "s3"
@@ -132,16 +142,23 @@ index_content = true
 [auth]
 provider = "oidc"
 issuer = "https://keycloak.example.com/realms/blacklake"
+
+[hooks]
+pre_commit = "blacklake-cli hooks pre-commit"
+post_commit = "blacklake-cli hooks post-commit"
+pre_push = "blacklake-cli hooks pre-push"
 ```
+
+`--namespace` sets the repository `name` written into this file. The current CLI has no `hooks` subcommand, even though the generated config still names hook scripts.
 
 ### Metadata Template
 
-The `metadata.json` file provides a comprehensive template:
+Observed default `.bl/metadata.json` uses the `--namespace` value (`default` unless set):
 
 ```json
 {
   "repository": {
-    "name": "my-project",
+    "name": "default",
     "description": "Machine Learning Pipeline",
     "author": "Data Science Team",
     "license": "MIT",
@@ -217,19 +234,22 @@ docker-compose up -d
 just up-dev
 ```
 
-### 3. Initialize Repository
+### 3. Initialize and upload
 
 ```bash
-# Initialize a new repository
-blacklake init ./my-ml-project --dry-run
+# Initialize local artifact metadata
+blacklake init ./my-ml-project --recursive --dry-run
 
-# Add some data
-echo "Hello, BlackLake!" > data/hello.txt
-blacklake add data/hello.txt
-
-# Commit the changes
-blacklake commit -m "Initial commit"
+# Create a remote repository, then upload with put/get
+blacklake --token "$TOKEN" repo create my-repo
+echo "Hello, BlackLake!" > /tmp/hello.txt
+blacklake --token "$TOKEN" put my-repo main /tmp/hello.txt \
+  --path data/hello.txt \
+  --non-interactive
+blacklake --token "$TOKEN" get my-repo main data/hello.txt --out /tmp/hello.out
 ```
+
+`blacklake add` and `blacklake commit -m` exist on the current binary. Upload and retrieve of repository objects use `put` and `get`. See [Upload workflow](upload.md).
 
 ## API Usage
 

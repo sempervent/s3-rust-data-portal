@@ -55,7 +55,7 @@ The `blacklake init` command helps you initialize directories and files as Black
 # Initialize a file or directory
 blacklake init ./my-artifact --dry-run
 
-# Initialize with a specific name
+# Initialize a project directory
 blacklake init ./my-ml-project --dry-run
 
 # Initialize with custom metadata
@@ -85,32 +85,32 @@ blacklake init ./my-artifact-dir --recursive --dry-run
 
 ### Generated Structure
 
-After initialization, you'll have:
+A write-mode `blacklake init ./my-project --recursive` creates `.bl/`, not `.blacklake/`:
 
 ```
 my-project/
-├── .blacklake/
-│   ├── config.toml          # Repository configuration
-│   ├── metadata.json       # Repository metadata
-│   └── .gitignore          # BlackLake-specific gitignore
-├── data/                    # Your data files
-├── models/                  # ML models
-├── datasets/               # Training datasets
-└── README.md               # Project documentation
+├── .bl/
+│   ├── config.toml
+│   ├── metadata.json
+│   ├── .gitignore
+│   ├── hooks/
+│   ├── objects/
+│   └── refs/
+└── ... existing project files ...
 ```
 
 ### Configuration File
 
-The `.blacklake/config.toml` file contains:
+Observed default `.bl/config.toml`:
 
 ```toml
 [repository]
-name = "my-project"
+name = "default"
 description = "Machine Learning Pipeline"
 author = "Data Science Team"
 license = "MIT"
 version = "1.0.0"
-tags = ["ml", "ai", "pipeline"]
+tags = ["ml,ai,pipeline"]
 
 [storage]
 backend = "s3"
@@ -125,16 +125,21 @@ index_content = true
 [auth]
 provider = "oidc"
 issuer = "https://keycloak.example.com/realms/blacklake"
+
+[hooks]
+pre_commit = "blacklake-cli hooks pre-commit"
+post_commit = "blacklake-cli hooks post-commit"
+pre_push = "blacklake-cli hooks pre-push"
 ```
 
 ### Metadata Template
 
-The `metadata.json` file provides a comprehensive template:
+Observed default `.bl/metadata.json` uses the `--namespace` value (`default` unless set):
 
 ```json
 {
   "repository": {
-    "name": "my-project",
+    "name": "default",
     "description": "Machine Learning Pipeline",
     "author": "Data Science Team",
     "license": "MIT",
@@ -210,19 +215,22 @@ docker-compose up -d
 just up-dev
 ```
 
-### 3. Initialize Repository
+### 3. Initialize and upload
 
 ```bash
-# Initialize a new repository
-blacklake init ./my-ml-project --dry-run
+# Initialize local artifact metadata
+blacklake init ./my-ml-project --recursive --dry-run
 
-# Add some data
-echo "Hello, BlackLake!" > data/hello.txt
-blacklake add data/hello.txt
-
-# Commit the changes
-blacklake commit -m "Initial commit"
+# Create a remote repository, then upload with put/get
+blacklake --token "$TOKEN" repo create my-repo
+echo "Hello, BlackLake!" > /tmp/hello.txt
+blacklake --token "$TOKEN" put my-repo main /tmp/hello.txt \
+  --path data/hello.txt \
+  --non-interactive
+blacklake --token "$TOKEN" get my-repo main data/hello.txt --out /tmp/hello.out
 ```
+
+`blacklake add` and `blacklake commit -m` exist on the current binary. Upload and retrieve of repository objects use `put` and `get`. See [Upload workflow](upload.md).
 
 ## API Usage
 

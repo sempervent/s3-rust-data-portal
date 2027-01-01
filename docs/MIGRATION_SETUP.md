@@ -84,18 +84,20 @@ docker-compose run --rm cli
 #### CLI Commands
 Once in the CLI container, you can use all BlackLake CLI commands:
 
+The published binary is `blacklake`. There is no `blacklake-cli` command, no `repos` subcommand, and no `--query` flag.
+
 ```bash
 # List repositories
-blacklake-cli repos list
+blacklake repo list
 
-# Search for files
-blacklake-cli search --query "documentation"
+# Search one repository
+blacklake search my-repo --q "documentation"
 
 # Upload a file
 blacklake put my-repo main /data/myfile.txt --path data/myfile.txt --non-interactive
 
-# Get repository info
-blacklake-cli repos get my-repo
+# Retrieve a file
+blacklake get my-repo main data/myfile.txt --out /tmp/myfile.out
 ```
 
 ### CLI Environment
@@ -129,7 +131,7 @@ docker-compose logs migrations
 docker-compose up cli
 
 # Or run a one-off command
-docker-compose run --rm cli blacklake-cli repos list
+docker-compose run --rm cli blacklake repo list
 ```
 
 ### 3. Verify Setup
@@ -195,7 +197,7 @@ docker-compose exec db psql -U blacklake -d blacklake -c "SELECT version();"
 docker-compose logs cli
 
 # Test CLI connection
-docker-compose run --rm cli blacklake-cli --help
+docker-compose run --rm cli blacklake --help
 
 # Check environment variables
 docker-compose run --rm cli env | grep -E "(DATABASE_URL|S3_|API_)"

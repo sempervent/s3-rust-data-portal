@@ -167,13 +167,13 @@ docker buildx bake all --no-cache
 ### Test Complete CLI Workflow
 ```bash
 # 1. Initialize a directory
-just cli-run "init ./test-data --repo test-repo --ref main"
+just cli-run "init ./test-data --recursive --dry-run"
 
 # 2. Upload files
-just cli-run "put ./test-data --repo test-repo --ref main"
+just cli-run "put test-repo main ./test-data/sample.bin --path artifacts/sample.bin --non-interactive"
 
 # 3. Search for files
-just cli-run "search --query test"
+just cli-run "search test-repo --q test"
 ```
 
 ### Test API Endpoints
