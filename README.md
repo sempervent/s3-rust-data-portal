@@ -339,18 +339,28 @@ SQLX_OFFLINE=true sqlx migrate run
 
 ### 4. Build and Run
 
+First-path readers should build the CLI. See [Getting started](docs/getting-started.md) and [Project status](docs/PROJECT_STATUS.md).
+
 ```bash
-# Build the project
-just build
-
-# Run the API server
-just run
-
-# Or manually
-cargo run -p api
+# Build the CLI
+cargo build -p blacklake-cli
+./target/debug/blacklake --help
 ```
 
-The API server will be available at `http://localhost:8080`.
+Committed `blacklake-api` currently does not compile. The current justfile does not define a `run` recipe. On this host, `just --list` currently fails because the justfile uses an unknown setting `DATABASE_URL`.
+
+The commands below are intended API-run commands. They currently fail. They do not currently make the API server available at `http://localhost:8080`.
+
+```bash
+# Intended: build the project (just currently fails to parse; workspace build includes the API crate)
+just build
+
+# Intended: run the API server (just currently fails to parse; there is no `run` recipe)
+just run
+
+# Intended: run the API crate. Currently fails: workspace package is `blacklake-api`, and committed `blacklake-api` does not compile.
+cargo run -p api
+```
 
 ### 5. CLI-First Workflow
 
@@ -499,35 +509,37 @@ blacklake/
 
 ### Development Commands
 
+The current justfile does not define `run`. This host's `just --list` currently fails with `unknown setting DATABASE_URL`. Treat the recipes below as intended development commands. They are not evidence that the API currently starts. First-path CLI build: `cargo build -p blacklake-cli`. Current limitations: [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md).
+
 ```bash
-# Build all crates
+# Intended: build all crates (just currently fails to parse)
 just build
 
-# Run API server
+# Intended: run API server (just currently fails to parse; there is no `run` recipe)
 just run
 
-# Run tests
+# Intended: run tests
 just test
 
-# Check code
+# Intended: check code
 just check
 
-# Run clippy
+# Intended: run clippy
 just clippy
 
-# Format code
+# Intended: format code
 just fmt
 
-# Start infrastructure
+# Intended: start infrastructure
 just up
 
-# Stop infrastructure
+# Intended: stop infrastructure
 just down
 
-# Run migrations
+# Intended: run migrations
 just migrate
 
-# Prepare sqlx data
+# Intended: prepare sqlx data
 just prepare
 ```
 

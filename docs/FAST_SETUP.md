@@ -10,42 +10,53 @@ This guide provides a quick setup for the BlackLake data platform with optimized
 
 ## Quick Start
 
+Committed `blacklake-api` currently does not compile. A workspace release build currently fails. Start with the CLI build. See [Getting started](getting-started.md) and [Project status](PROJECT_STATUS.md).
+
 ### 1. Clone and Build
 
 ```bash
 git clone https://github.com/sempervent/s3-rust-data-portal.git
 cd s3-rust-data-portal
 
-# Build all crates with optimizations
+# Build the CLI
+cargo build -p blacklake-cli
+./target/debug/blacklake --help
+```
+
+An intended workspace release build is:
+
+```bash
+# Intended workspace release build. Currently fails because committed `blacklake-api` does not compile.
 cargo build --workspace --release
 
-# Run tests
+# Intended workspace tests. Currently fail for the same compile limitation.
 cargo test --workspace
 ```
 
 ### 2. Start Services
 
+These Compose commands are setup notes. HTTP examples need a working isolated stack. The committed API crate currently does not compile. This host's `just --list` currently fails with `unknown setting DATABASE_URL`.
+
 ```bash
-# Start all services with optimized configuration
+# Start Compose services
 docker-compose up -d
 
-# Or use just (if installed)
+# Intended just recipe. Currently fails to parse.
 just up-dev
 ```
 
 ### 3. Verify Setup
 
+Liveness and readiness checks assume a running local API. They are not evidence that the committed API currently builds.
+
 ```bash
-# Check all services are running
+# Check Compose service status
 docker-compose ps
 
-# Check API health
+# Intended API health check, when a local stack is running
 curl http://localhost:8080/live
 
-# Check database health
-curl http://localhost:8080/ready
-
-# Check storage health
+# Intended readiness check, when a local stack is running
 curl http://localhost:8080/ready
 ```
 
@@ -91,20 +102,22 @@ CACHE_TTL=3600
 
 ### **Using Just Commands**
 
+These are intended just recipes. This host's `just --list` currently fails with `unknown setting DATABASE_URL`. `just clean-build` is not defined in the current justfile.
+
 ```bash
-# Show all available commands
+# Intended: show available commands. Currently fails to parse.
 just --list
 
-# Start development environment
+# Intended: start development environment
 just up-dev
 
-# Run tests
+# Intended: run tests
 just test
 
-# Build optimized release
+# Intended: build optimized release
 just build-release
 
-# Clean and rebuild
+# Intended: clean and rebuild
 just clean-build
 ```
 
@@ -192,8 +205,11 @@ curl -X POST http://localhost:3000/api/dashboards/db \
 ### **Common Issues**
 
 1. **Build Failures**
+
+   Committed `blacklake-api` currently does not compile, so a workspace rebuild currently fails. Build the CLI with `cargo build -p blacklake-cli`.
+
    ```bash
-   # Clean and rebuild
+   # Intended workspace rebuild. Currently fails because committed `blacklake-api` does not compile.
    cargo clean
    cargo build --workspace
    ```

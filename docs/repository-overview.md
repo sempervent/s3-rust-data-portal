@@ -45,7 +45,23 @@ echo "Hello, BlackLake!" > /tmp/hello.txt
 
 ### `init` metadata files
 
-`blacklake init ./my-project --recursive` writes a `.bl/` directory, not `.blacklake/`. Observed write-mode layout:
+Dry-run `blacklake init ./my-project --recursive --dry-run` currently prints YAML sidecar names and writes no files. That is the documented preview path:
+
+```bash
+./target/debug/blacklake init ./my-project --recursive --dry-run
+```
+
+Observed dry-run names for a directory:
+
+- `.bl/_artifact.metadata.yaml`
+- `.bl/*.metadata.yaml`
+- `.bl/policy.yaml`
+- `.bl/authorization.yaml`
+- `.bl/README.md`
+- `.bl/.gitignore`
+- `.bl/provenance.yaml`
+
+Write-mode `blacklake init ./my-project --recursive` currently creates a different `.bl/` layout, then fails. Observed leftover files after that failure:
 
 ```
 my-project/
@@ -59,7 +75,7 @@ my-project/
 └── ... existing project files ...
 ```
 
-The generated `.bl/config.toml` still names `blacklake-cli hooks ...` even though the current CLI has no `hooks` subcommand.
+The process then exits with permission denied. Write-mode init currently stops at that leftover layout. The generated `.bl/config.toml` still names `blacklake-cli hooks ...` even though the current CLI has no `hooks` subcommand.
 
 ## Current HTTP routes
 
