@@ -8,13 +8,13 @@ This document provides comprehensive operations procedures for the BlackLake dat
 
 ```bash
 # Check all services
-curl http://localhost:8080/health
+curl http://localhost:8080/live
 
 # Check database
-curl http://localhost:8080/health/db
+curl http://localhost:8080/ready
 
 # Check storage
-curl http://localhost:8080/health/storage
+curl http://localhost:8080/ready
 ```
 
 ### Backup and Recovery
@@ -38,5 +38,5 @@ docker-compose exec -T db psql -U blacklake blacklake < backup.sql
 ## Support
 
 - **Documentation**: [Documentation Home](index.md)
-- **Issues**: [GitHub Issues](https://github.com/your-org/blacklake/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/your-org/blacklake/discussions)
+- **Issues**: [GitHub Issues](https://github.com/sempervent/s3-rust-data-portal/issues)
+- **Discussions**: [GitHub Discussions](https://github.com/sempervent/s3-rust-data-portal/discussions)

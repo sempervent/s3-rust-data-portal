@@ -52,27 +52,24 @@ The `blacklake init` command helps you initialize directories and files as Black
 ### Basic Initialization
 
 ```bash
-# Initialize a new BlackLake repository
-blacklake init
+# Initialize a file or directory
+blacklake init ./my-artifact --dry-run
 
 # Initialize with a specific name
-blacklake init --name "my-ml-project"
+blacklake init ./my-ml-project --dry-run
 
 # Initialize with custom metadata
-blacklake init --name "my-project" --description "Machine Learning Pipeline"
+blacklake init ./my-project --set artifact.description="Machine Learning Pipeline" --dry-run
 ```
 
 ### Advanced Initialization
 
 ```bash
-# Initialize with comprehensive metadata
-blacklake init \
-  --name "advanced-ml-project" \
-  --description "Advanced Machine Learning Pipeline with MLOps" \
-  --author "Data Science Team" \
-  --license "MIT" \
-  --tags "ml,ai,pipeline,production" \
-  --version "1.0.0"
+# Initialize a directory and set metadata with --set
+blacklake init ./advanced-ml-project --recursive \
+  --set artifact.description="Advanced Machine Learning Pipeline" \
+  --owner "Data Science Team" \
+  --dry-run
 ```
 
 ### Initialization Options
@@ -224,7 +221,7 @@ just up-dev
 
 ```bash
 # Initialize a new repository
-blacklake init --name "my-ml-project"
+blacklake init ./my-ml-project --dry-run
 
 # Add some data
 echo "Hello, BlackLake!" > data/hello.txt
@@ -306,13 +303,13 @@ helm install blacklake ./helm/blacklake -f helm/blacklake/values.yaml
 
 ```bash
 # API health
-curl http://localhost:8080/health
+curl http://localhost:8080/live
 
 # Database health
-curl http://localhost:8080/health/db
+curl http://localhost:8080/ready
 
 # Storage health
-curl http://localhost:8080/health/storage
+curl http://localhost:8080/ready
 ```
 
 ### Metrics

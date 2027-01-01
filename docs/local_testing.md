@@ -111,7 +111,7 @@ just cli-run "put --help"
 ### Service Health Checks
 ```bash
 # Check API health
-curl http://localhost:8080/health
+curl http://localhost:8080/live
 
 # Check UI
 curl http://localhost:3000

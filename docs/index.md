@@ -16,8 +16,8 @@ Start with **[Upload workflow](upload.md)** — isolated local Compose, `blackla
 
 ## What this site covers
 
-- **[Getting started](getting-started.md)** — concepts and local stack (verify commands against your checkout).
-- **[CLI](cli.md)** — `blacklake` / `blacklake-cli` commands (see `cargo run -p blacklake-cli -- --help`).
+- **[Getting started](getting-started.md)** — clone, build `blacklake`, and run a local stack.
+- **[CLI](cli.md)** — `blacklake` commands from `crates/cli` (`cargo build -p blacklake-cli`).
 - **[Architecture](architecture.md)** — API, storage, jobs.
 - **[Project status](PROJECT_STATUS.md)** — implementation notes and changelog pointers (not a marketing readiness claim).
 

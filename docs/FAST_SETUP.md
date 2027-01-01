@@ -13,8 +13,8 @@ This guide provides a quick setup for the BlackLake data platform with optimized
 ### 1. Clone and Build
 
 ```bash
-git clone https://github.com/your-org/blacklake.git
-cd blacklake
+git clone https://github.com/sempervent/s3-rust-data-portal.git
+cd s3-rust-data-portal
 
 # Build all crates with optimizations
 cargo build --workspace --release
@@ -40,13 +40,13 @@ just up-dev
 docker-compose ps
 
 # Check API health
-curl http://localhost:8080/health
+curl http://localhost:8080/live
 
 # Check database health
-curl http://localhost:8080/health/db
+curl http://localhost:8080/ready
 
 # Check storage health
-curl http://localhost:8080/health/storage
+curl http://localhost:8080/ready
 ```
 
 ## Optimized Build Configuration

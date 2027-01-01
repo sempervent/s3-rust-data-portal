@@ -73,19 +73,19 @@ This document provides comprehensive verification procedures for all BlackLake s
 
 ```bash
 # Check all services
-curl http://localhost:8080/health
+curl http://localhost:8080/live
 
 # Check database
-curl http://localhost:8080/health/db
+curl http://localhost:8080/ready
 
 # Check storage
-curl http://localhost:8080/health/storage
+curl http://localhost:8080/ready
 
 # Check search
-curl http://localhost:8080/health/search
+curl http://localhost:8080/ready
 
 # Check cache
-curl http://localhost:8080/health/cache
+curl http://localhost:8080/ready
 ```
 
 ### **2. Authentication Verification**
@@ -111,5 +111,5 @@ curl -H "Authorization: Bearer $TOKEN" http://localhost:8080/api/v1/repos
 ## Support
 
 - **Documentation**: [Documentation Home](index.md)
-- **Issues**: [GitHub Issues](https://github.com/your-org/blacklake/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/your-org/blacklake/discussions)
+- **Issues**: [GitHub Issues](https://github.com/sempervent/s3-rust-data-portal/issues)
+- **Discussions**: [GitHub Discussions](https://github.com/sempervent/s3-rust-data-portal/discussions)

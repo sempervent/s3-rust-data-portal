@@ -92,7 +92,7 @@ blacklake-cli repos list
 blacklake-cli search --query "documentation"
 
 # Upload a file
-blacklake-cli put --file /data/myfile.txt --repo my-repo
+blacklake put my-repo main /data/myfile.txt --path data/myfile.txt --non-interactive
 
 # Get repository info
 blacklake-cli repos get my-repo

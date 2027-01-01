@@ -41,7 +41,7 @@ docker compose -f docker-compose.simple.yml up -d api ui
 docker compose -f docker-compose.simple.yml ps
 
 # Test API
-curl http://localhost:8080/health
+curl http://localhost:8080/live
 
 # Test UI
 open http://localhost:5173
@@ -127,7 +127,7 @@ The correct startup order is:
 ## 🎯 Next Steps
 
 Once everything is running:
-1. **Test the API**: Visit http://localhost:8080/health
+1. **Test the API**: Visit http://localhost:8080/live
 2. **Test the UI**: Visit http://localhost:5173
 3. **Test CLI**: Run `just cli-shell`
 4. **Create your first repository**: Use the CLI to init and upload data

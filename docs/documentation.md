@@ -52,27 +52,24 @@ The `blacklake init` command helps you initialize directories and files as Black
 ### Basic Initialization
 
 ```bash
-# Initialize a new BlackLake repository
-blacklake init
+# Initialize a file or directory
+blacklake init ./my-artifact --dry-run
 
 # Initialize with a specific name
-blacklake init --name "my-ml-project"
+blacklake init ./my-ml-project --dry-run
 
 # Initialize with custom metadata
-blacklake init --name "my-project" --description "Machine Learning Pipeline"
+blacklake init ./my-project --set artifact.description="Machine Learning Pipeline" --dry-run
 ```
 
 ### Advanced Initialization
 
 ```bash
-# Initialize with comprehensive metadata
-blacklake init \
-  --name "advanced-ml-project" \
-  --description "Advanced Machine Learning Pipeline with MLOps" \
-  --author "Data Science Team" \
-  --license "MIT" \
-  --tags "ml,ai,pipeline,production" \
-  --version "1.0.0"
+# Initialize a directory and set metadata with --set
+blacklake init ./advanced-ml-project --recursive \
+  --set artifact.description="Advanced Machine Learning Pipeline" \
+  --owner "Data Science Team" \
+  --dry-run
 ```
 
 ### Initialization Options
@@ -80,18 +77,11 @@ blacklake init \
 The `blacklake init` command supports various options:
 
 ```bash
-blacklake init [OPTIONS]
-
-Options:
-  -n, --name <NAME>              Repository name
-  -d, --description <DESCRIPTION> Repository description
-  -a, --author <AUTHOR>          Repository author
-  -l, --license <LICENSE>        Repository license
-  -t, --tags <TAGS>              Comma-separated tags
-  -v, --version <VERSION>        Repository version
-  -f, --force                    Overwrite existing repository
-  -h, --help                     Print help
+blacklake init --help
+blacklake init ./my-artifact-dir --recursive --dry-run
 ```
+
+`init` requires a path. It does not accept `--name`. See [CLI reference](cli.md).
 
 ### Generated Structure
 
@@ -200,8 +190,8 @@ The `metadata.json` file provides a comprehensive template:
 ### 1. Clone and Build
 
 ```bash
-git clone https://github.com/your-org/blacklake.git
-cd blacklake
+git clone https://github.com/sempervent/s3-rust-data-portal.git
+cd s3-rust-data-portal
 
 # Build all crates
 cargo build --workspace
@@ -224,7 +214,7 @@ just up-dev
 
 ```bash
 # Initialize a new repository
-blacklake init --name "my-ml-project"
+blacklake init ./my-ml-project --dry-run
 
 # Add some data
 echo "Hello, BlackLake!" > data/hello.txt
@@ -306,13 +296,13 @@ helm install blacklake ./helm/blacklake -f helm/blacklake/values.yaml
 
 ```bash
 # API health
-curl http://localhost:8080/health
+curl http://localhost:8080/live
 
 # Database health
-curl http://localhost:8080/health/db
+curl http://localhost:8080/ready
 
 # Storage health
-curl http://localhost:8080/health/storage
+curl http://localhost:8080/ready
 ```
 
 ### Metrics
@@ -336,5 +326,5 @@ MIT License - see [LICENSE](https://github.com/NAERM/s3-rust-data-portal/blob/ma
 ## Support
 
 - **Documentation**: [Documentation Home](index.md)
-- **Issues**: [GitHub Issues](https://github.com/your-org/blacklake/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/your-org/blacklake/discussions)
+- **Issues**: [GitHub Issues](https://github.com/sempervent/s3-rust-data-portal/issues)
+- **Discussions**: [GitHub Discussions](https://github.com/sempervent/s3-rust-data-portal/discussions)
