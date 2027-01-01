@@ -96,7 +96,7 @@ These subcommands exist on the current CLI. Run `blacklake <command> --help` bef
 | `branch` / `tag` | Branch and tag operations |
 | `completions` | Shell completions |
 
-`blacklake branch --help` currently panics in clap debug asserts because optional positionals are declared in the wrong order. Prefer `blacklake --help` and the working subcommands above until that parser bug is fixed.
+On a rebuilt `blacklake-cli` from this checkout, `blacklake branch --help` prints usage (`Usage: blacklake branch [OPTIONS] [REPO] [NAME]`) and exits 0. Confirm flags with `--help` on your build before scripting.
 
 ## What this CLI does not provide
 

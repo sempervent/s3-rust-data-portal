@@ -1,14 +1,18 @@
 # BlackLake Changelog
 
-All notable changes to the BlackLake project are documented in this file.
+This file is a historical implementation log. It is not current project status.
 
-## [1.0.0] - 2024-01-15
+Current limitations: GitHub Pages hosts documentation only. Committed `blacklake-api` currently does not compile. Local examples need a working isolated stack. See [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md).
 
-### 🎉 Major Release - Production Ready
+The week-by-week notes below were recorded on a previous draft. They are historical. They do not certify that every listed item is complete, tested, or deployed.
 
-This release represents the completion of all planned features and marks the transition to a production-ready data platform.
+## [1.0.0] - 2024-01-15 (historical notes)
 
-### ✅ Completed Features
+### Historical implementation notes
+
+These notes were labeled as a major release on the previous draft. They are kept here as historical record.
+
+### Recorded features from the previous draft
 
 #### Week 1 - Critical Infrastructure ✅
 - **✅ Authentication & Security**
@@ -19,7 +23,7 @@ This release represents the completion of all planned features and marks the tra
   - Session management and CSRF protection
 
 - **✅ Job Processing System**
-  - Production-ready job processor with Redis and Apalis framework
+  - Job processor notes with Redis and Apalis framework
   - Job manager with Redis storage and job queues
   - Antivirus scans, CSV/Parquet sampling, ONNX model sniffing
   - RDF generation, export jobs, job status retrieval
@@ -63,7 +67,7 @@ This release represents the completion of all planned features and marks the tra
 
 #### Week 4 - Infrastructure Operations ✅
 - **✅ Database Operations**
-  - Production-ready database operations with retry logic
+  - Database operations notes with retry logic
   - Database health monitoring with circuit breaker patterns
   - Connection pooling and query optimization
 
@@ -79,7 +83,7 @@ This release represents the completion of all planned features and marks the tra
 - **✅ Compliance Jobs**
   - Real CSV export for audit logs and legal holds
   - Comprehensive compliance report generation
-  - Production-ready compliance job processing
+  - Compliance job processing notes
 
 #### Week 5 - Performance Optimization ✅
 - **✅ Caching System**
@@ -267,23 +271,20 @@ This release represents the completion of all planned features and marks the tra
 - **Developer Experience**: Comprehensive APIs and SDKs
 - **Operational Excellence**: Monitoring, alerting, and automation
 
-## 🏆 Project Status: PRODUCTION READY
+## Historical notes from the previous draft
 
-The BlackLake data platform is now a complete, production-ready system with:
+The previous draft listed these topics as completed. They remain historical notes, not current status:
 
-- ✅ **100% Feature Complete**: All planned features implemented
-- ✅ **Enterprise Security**: Comprehensive security controls
-- ✅ **Production Infrastructure**: Kubernetes deployment with monitoring
-- ✅ **Operational Excellence**: Monitoring, alerting, and automation
-- ✅ **User Experience**: Intuitive interface with help system
-- ✅ **Developer Experience**: Complete APIs and documentation
-- ✅ **Compliance Ready**: GDPR, SOX, and industry standards
-- ✅ **Scalable Architecture**: Horizontal scaling and high availability
+- Enterprise Security
+- Production Infrastructure
+- Operational Excellence
+- User Experience
+- Developer Experience
+- Compliance
+- Scalable Architecture
 
-### 🚀 Ready for Production Deployment
-
-The system is now ready for production deployment with all critical features implemented, tested, and documented. The platform provides a complete solution for data versioning, metadata management, search, and governance in enterprise environments.
+Current limitations are on [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md). GitHub Pages hosts documentation only. Committed `blacklake-api` currently does not compile. Local examples need a working isolated stack.
 
 ---
 
-**Note**: This changelog documents the completion of all planned features. Future enhancements and improvements will be tracked in the TODO.md file under the "Future Ideas" section.
+**Note**: This changelog is a historical record. Current status is on [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md). Remaining notes live in [TODO.md](TODO.md).

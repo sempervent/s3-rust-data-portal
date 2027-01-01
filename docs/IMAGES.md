@@ -1,5 +1,6 @@
 # BlackLake Multi-Architecture Images Guide
-# Week 5: Container image strategy and optimization
+
+## Week 5: Container image strategy and optimization
 
 ## Overview
 

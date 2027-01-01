@@ -1,41 +1,41 @@
-# Blacklake
+# Blacklake (Rust data portal)
 
-A Rust-based, S3-backed, Git-style data artifact service for managing machine learning models and datasets with version control, content addressing, and metadata search capabilities.
+Repository: [`sempervent/s3-rust-data-portal`](https://github.com/sempervent/s3-rust-data-portal). This is a Rust, S3-backed, Git-style data artifact service for versioned models and datasets, with content addressing and metadata search.
 
-## Features
+This repository is a different codebase from [Python Blacklake](https://sempervent.github.io/blacklake/) (`sempervent/blacklake`). The two projects share a problem domain and a similar name. They do not share a CLI, stack, or documentation site.
 
-- **Git-style Version Control**: Commit, branch, and tag your data artifacts
-- **Content-Addressed Storage**: SHA256-based deduplication with S3 backend
-- **Metadata Search**: JSON Schema validation and PostgreSQL JSONB search
-- **Model Format Support**: ONNX and PyTorch metadata extraction
-- **RESTful API**: HTTP API with JWT/OIDC authentication
-- **Developer CLI**: Command-line interface for common operations
-- **Docker Compose**: Complete development environment with Postgres, MinIO, and Keycloak
-- **Multi-Arch Images**: AMD64 and ARM64 support with Docker Buildx
-- **Production Ready**: Comprehensive monitoring, security, and operations tooling
-- **Performance Testing**: K6-based load, stress, and spike testing
+## Current status
 
-## Architecture
+GitHub Pages hosts documentation only. Committed `blacklake-api` currently does not compile. Local examples need a working isolated stack.
 
-Blacklake consists of six main crates:
+- Docs site: [https://sempervent.github.io/s3-rust-data-portal/](https://sempervent.github.io/s3-rust-data-portal/)
+- Current limitations: [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md)
+- Getting started: [docs/getting-started.md](docs/getting-started.md)
+- Historical week-by-week notes: [docs/CHANGELOG.md](docs/CHANGELOG.md) and root [CHANGELOG.md](CHANGELOG.md)
+
+Upload, search, and retrieve need a local API, object storage, and a JWT. HTTP examples on this page describe the route shape. They are not evidence of a running committed API.
+
+## Workspace crates
+
+The workspace includes these crates:
 
 - **`api`**: Axum HTTP server with REST endpoints
 - **`core`**: Domain types, schemas, and business logic
 - **`index`**: PostgreSQL database access layer
 - **`storage`**: S3-compatible storage with presigned URLs
 - **`modelx`**: ONNX/PyTorch metadata sniffers
-- **`cli`**: Developer command-line interface
+- **`cli`**: Developer command-line interface (`blacklake`)
 
-## 📚 Documentation
+## Documentation
 
-**Comprehensive documentation is available in the [`docs/`](docs/) directory:**
+Published documentation is on the [docs site](https://sempervent.github.io/s3-rust-data-portal/). Source pages live in [`docs/`](docs/):
 
-- **[Project Status](docs/PROJECT_STATUS.md)** - Current project status and completion summary
-- **[Fast Setup](docs/FAST_SETUP.md)** - Quick setup guide with build optimization
-- **[Verification](docs/VERIFICATION.md)** - Comprehensive verification of all systems
-- **[Implementation Summary](docs/IMPLEMENTATION_SUMMARY.md)** - Week-by-week implementation details
-- **[Deployment](docs/DEPLOYMENT.md)** - Production deployment guide
-- **[Operations](docs/OPERATIONS.md)** - Operations runbooks and procedures
+- **[Project status](docs/PROJECT_STATUS.md)** - Current limitations. Not a readiness claim.
+- **[Getting started](docs/getting-started.md)** - Clone, build `blacklake`, and start a local stack
+- **[Upload workflow](docs/upload.md)** - Upload and retrieve with `blacklake put` and `blacklake get`
+- **[CLI reference](docs/cli.md)** - Current `blacklake` commands
+- **[Documentation index](docs/documentation.md)** - Site map for the published docs
+- **[Changelog](docs/CHANGELOG.md)** - Historical week-by-week implementation notes
 
 ## Quick Start
 
@@ -116,8 +116,8 @@ Modify the generated files to grant appropriate access for your use case.
 ### 1. Clone and Setup
 
 ```bash
-git clone <repository-url>
-cd blacklake
+git clone https://github.com/sempervent/s3-rust-data-portal.git
+cd s3-rust-data-portal
 cp env.example .env
 ```
 
@@ -247,9 +247,9 @@ just setup-prod
 ### 📚 **For More Details**
 See [FAST_SETUP.md](FAST_SETUP.md) for comprehensive build strategies and optimization tips.
 
-## Week 5: Production Operations
+## Container, Compose, and monitoring commands
 
-BlackLake now includes comprehensive production-ready features:
+The repository includes Docker Bake files, Compose profiles, and K6 scripts. The commands below show how those files are invoked. They are not a production deployment record. GitHub Pages carries documentation only.
 
 ### Multi-Architecture Support
 
@@ -891,33 +891,23 @@ Copy `ui/env.example` to `ui/.env.development` and configure:
 - `VITE_OIDC_ISSUER`: OIDC provider URL (default: http://localhost:8081/realms/master)
 - `VITE_OIDC_CLIENT_ID`: OIDC client ID (default: blacklake)
 
-## Project Status
+## Current limitations
 
-**BlackLake has successfully completed Weeks 1-8 of the development roadmap and is production-ready.**
+GitHub Pages hosts documentation only. Committed `blacklake-api` currently does not compile. Local examples need a working isolated stack.
 
-### ✅ Completed Features (Weeks 1-8)
+See [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md) for the current status page.
 
-- **Week 1**: Core Infrastructure - Rust API, PostgreSQL, S3 storage, Git-style version control
-- **Week 2**: Search & Metadata - JSONB search, Dublin Core schema, RDF generation
-- **Week 3**: Security & Multi-Tenancy - OIDC/JWT auth, RBAC, input validation, rate limiting
-- **Week 4**: Governance & Safety Rails - Branch protection, quotas, webhooks, exports
-- **Week 5**: Operational Hardening - Multi-arch builds, Docker Compose, monitoring, K6 testing
-- **Week 6**: Advanced Search & Sessions - Solr integration, server sessions, CSRF protection
-- **Week 7**: Enterprise Hardening - Multi-tenant ABAC, data classification, SDKs, Helm charts
-- **Week 8**: Federation & AI Features - External connectors, semantic search, mobile UX, compliance
+Historical week-by-week notes are kept in [CHANGELOG.md](CHANGELOG.md) and [docs/CHANGELOG.md](docs/CHANGELOG.md). Those notes are historical. They are not current status.
 
-### 🔄 Carryover Items
-
-- **Week 9**: Reliability/DR, cost controls, governance hardening, documentation site (not implemented)
-- **Week 3**: Some security and infrastructure items remain as carryover
-
-### 📋 Future Roadmap
-
-See [TODO.md](TODO.md) for detailed carryover items and future enhancement ideas.
+See [TODO.md](TODO.md) for remaining notes and later ideas.
 
 ## Documentation
 
-- **API Documentation**: Available at `/openapi.json` endpoint
+- Docs site: [https://sempervent.github.io/s3-rust-data-portal/](https://sempervent.github.io/s3-rust-data-portal/)
+- **Project status**: [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md)
+- **Getting started**: [docs/getting-started.md](docs/getting-started.md)
+- **Upload workflow**: [docs/upload.md](docs/upload.md)
+- **CLI reference**: [docs/cli.md](docs/cli.md)
 - **Operations Guide**: See [docs/OPERATIONS.md](docs/OPERATIONS.md)
 - **Deployment Guide**: See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)
 - **Search Documentation**: See [docs/SEARCH.md](docs/SEARCH.md)
